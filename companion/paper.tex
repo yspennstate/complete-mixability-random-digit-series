@@ -1,0 +1,1482 @@
+\documentclass[11pt]{amsart}
+
+\newcommand{\AUTHORNAME}{Yitzchak Shmalo}
+\newcommand{\AFFILIATION}{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\newcommand{\AUTHOREMAIL}{yitzchak.shmalo@gmail.com}
+\newcommand{\FUNDING}{The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).}
+\newcommand{\ACKNOWLEDGMENTS}{}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.07in,bottom=1.08in,headheight=14pt]{geometry}
+
+\usepackage{pict2e,color}
+\definecolor{lake}{rgb}{0.00,0.30,0.46}
+\definecolor{brick}{rgb}{0.67,0.21,0.03}
+\definecolor{mist}{rgb}{0.65,0.72,0.78}
+\definecolor{sky}{rgb}{0.85,0.93,0.97}
+\definecolor{grayink}{rgb}{0.31,0.36,0.40}
+\newcommand{\cpt}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\cpl}[3]{\put(#1,#2){\makebox(0,0)[l]{#3}}}
+
+\usepackage[colorlinks=true,linkcolor=lake,citecolor=lake,urlcolor=lake]{hyperref}
+\hypersetup{pdftitle={Constant sums of random digit series},pdfauthor={Yitzchak Shmalo}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\grayline}[4]{{\color{grayink}\linethickness{.44pt}\Line(#1,#2)(#3,#4)}}
+\newcommand{\bluebar}[4]{{\color{lake}\linethickness{1.4pt}\Line(#1,#2)(#3,#4)}}
+\newcommand{\redbar}[4]{{\color{brick}\linethickness{1.4pt}\Line(#1,#2)(#3,#4)}}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\CM}{$n$-CM}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\title[Constant sums of random digit series]{Constant sums of random digit series\\ with prescribed row laws}
+\author{\AUTHORNAME}
+\address{\AFFILIATION}
+\email{\AUTHOREMAIL}
+\date{December 2026}
+\keywords{Complete mixability, joint mixability, random series, discrete coupling, Cantor distribution, simplex}
+\begin{abstract}
+We ask when prescribed random digit series admit a coupling with constant sum. For uniform digits on $m$ affinely independent points in any integer base $b\ge2$, we classify all orders $n$ when $m\le5$. A prefix bound and two elementary conditions are exact. The proof reduces infinitely many bases to finite arrays, whose integer weights are supplied. For arbitrary $m$ we give exact tests when $m$ divides $bn$ or $(b+1)n$ and leave at most one order per residue class modulo $m$. For Bernoulli digits of bias $p$ a two-column criterion is exact whenever $(b+1)np$ is integral. We also treat unequal biases and nongeometric weights.
+\end{abstract}
+\maketitle
+
+\section{The first two columns}\label{sec:binary}
+Consider
+\begin{equation}\label{eq:law}
+        X_{b,p}=(b-1)\sum_{j\ge1}b^{-j} B_j ,
+        \qquad \Prob(B_j=1)=p,\quad 0<p<1 .
+\end{equation}
+The $B_j$ are independent bits. For a coupling of $n\ge2$ copies think of one row of bits per copy. Different rows can depend on one another arbitrarily. Within a row the digits must still be independent. A law is \emph{$n$-completely mixable} (\CM) if some coupling has constant sum. For \eqref{eq:law} that constant must be $s=np$.
+
+Here is a small example of the issue. Take $b=3$, $n=4$ and $p=3/8$. If the sum is $3/2$, the first column contains at most two ones. Its mean is $3/2$, so with probability at least $1/2$ it has two. On that event the unallocated sum is just $1/6$. A one in the next column would contribute $2/9$, already too much. There must therefore be at least one occurrence of $10$ on average. But the four rows with independent digits supply only $4p(1-p)=15/16$. This rules out a constant sum.
+
+The same count gives an exact criterion on an infinite family. The converse uses one block of two columns, repeated independently. The information missing from a support argument is the overlap of the sets of ones.
+
+
+\begin{theorem}\label{thm:pair}
+Let $b\ge2$ be an integer and suppose $(b+1)s$ is an integer. If $s$ is an integer, $X_{b,p}$ is \CM. Otherwise write
+\begin{equation}\label{eq:grid}
+ \ell=\ceil{s},\qquad \delta=\ell-s,\qquad d=(b+1)\delta,
+ \qquad r=\ell-d .
+\end{equation}
+Then $X_{b,p}$ is \CM{} if and only if
+\begin{equation}\label{eq:binary}
+          0\le r\le n-b,\qquad
+          np(1-p)\ge\frac{d(b+1-d)}{b+1}.
+\end{equation}
+Whenever the criterion holds, independent identically distributed pairs of columns suffice.
+\end{theorem}
+
+Here $1\le d\le b$ and $s=r+bd/(b+1)$. The first test concerns the endpoints of the possible tail sums. The second compares the expected number of $10$ rows with a lower bound forced by the size of the second column. Both tests are invariant under reflection $p\mapsto1-p$, which exchanges $r$ and $n-b-r$ and replaces $d$ by $b+1-d$. See Appendix~\ref{app:pair} for the proof.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(424,156)%
+\put(27,41){\makebox(0,0)[r]{\color{grayink}{\footnotesize $7$}}}%
+\put(41.2,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,41){\color{mist}\circle*{5.3}}%
+\put(61.6,41){\color{mist}\circle*{5.3}}%
+\put(70.4,41){\color{mist}\circle*{5.3}}%
+\put(79.2,41){\color{mist}\circle*{5.3}}%
+\put(88,41){\color{mist}\circle*{5.3}}%
+\put(96.8,41){\color{brick}\circle*{5.3}}%
+\put(105.6,41){\color{mist}\circle*{5.3}}%
+\put(111.6,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,41){\color{mist}\circle*{5.3}}%
+\put(132,41){\color{mist}\circle*{5.3}}%
+\put(140.8,41){\color{mist}\circle*{5.3}}%
+\put(149.6,41){\color{mist}\circle*{5.3}}%
+\put(158.4,41){\color{brick}\circle*{5.3}}%
+\put(167.2,41){\color{mist}\circle*{5.3}}%
+\put(176,41){\color{mist}\circle*{5.3}}%
+\put(182,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,41){\color{mist}\circle*{5.3}}%
+\put(202.4,41){\color{mist}\circle*{5.3}}%
+\put(211.2,41){\color{mist}\circle*{5.3}}%
+\put(220,41){\color{brick}\circle*{5.3}}%
+\put(228.8,41){\color{mist}\circle*{5.3}}%
+\put(237.6,41){\color{mist}\circle*{5.3}}%
+\put(246.4,41){\color{mist}\circle*{5.3}}%
+\put(252.4,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,41){\color{mist}\circle*{5.3}}%
+\put(272.8,41){\color{mist}\circle*{5.3}}%
+\put(281.6,41){\color{brick}\circle*{5.3}}%
+\put(290.4,41){\color{mist}\circle*{5.3}}%
+\put(299.2,41){\color{mist}\circle*{5.3}}%
+\put(308,41){\color{mist}\circle*{5.3}}%
+\put(316.8,41){\color{mist}\circle*{5.3}}%
+\put(322.8,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,41){\color{mist}\circle*{5.3}}%
+\put(343.2,41){\color{brick}\circle*{5.3}}%
+\put(352,41){\color{mist}\circle*{5.3}}%
+\put(360.8,41){\color{mist}\circle*{5.3}}%
+\put(369.6,41){\color{mist}\circle*{5.3}}%
+\put(378.4,41){\color{mist}\circle*{5.3}}%
+\put(387.2,41){\color{mist}\circle*{5.3}}%
+\put(393.2,38.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,54){\makebox(0,0)[r]{\color{grayink}{\footnotesize $8$}}}%
+\put(41.2,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,54){\color{mist}\circle*{5.3}}%
+\put(61.6,54){\color{mist}\circle*{5.3}}%
+\put(70.4,54){\color{mist}\circle*{5.3}}%
+\put(79.2,54){\color{mist}\circle*{5.3}}%
+\put(88,54){\color{mist}\circle*{5.3}}%
+\put(96.8,54){\color{brick}\circle*{5.3}}%
+\put(105.6,54){\color{lake}\circle*{5.3}}%
+\put(111.6,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,54){\color{mist}\circle*{5.3}}%
+\put(132,54){\color{mist}\circle*{5.3}}%
+\put(140.8,54){\color{mist}\circle*{5.3}}%
+\put(149.6,54){\color{mist}\circle*{5.3}}%
+\put(158.4,54){\color{brick}\circle*{5.3}}%
+\put(167.2,54){\color{lake}\circle*{5.3}}%
+\put(176,54){\color{mist}\circle*{5.3}}%
+\put(182,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,54){\color{mist}\circle*{5.3}}%
+\put(202.4,54){\color{mist}\circle*{5.3}}%
+\put(211.2,54){\color{mist}\circle*{5.3}}%
+\put(220,54){\color{brick}\circle*{5.3}}%
+\put(228.8,54){\color{lake}\circle*{5.3}}%
+\put(237.6,54){\color{mist}\circle*{5.3}}%
+\put(246.4,54){\color{mist}\circle*{5.3}}%
+\put(252.4,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,54){\color{mist}\circle*{5.3}}%
+\put(272.8,54){\color{mist}\circle*{5.3}}%
+\put(281.6,54){\color{lake}\circle*{5.3}}%
+\put(290.4,54){\color{brick}\circle*{5.3}}%
+\put(299.2,54){\color{mist}\circle*{5.3}}%
+\put(308,54){\color{mist}\circle*{5.3}}%
+\put(316.8,54){\color{mist}\circle*{5.3}}%
+\put(322.8,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,54){\color{mist}\circle*{5.3}}%
+\put(343.2,54){\color{lake}\circle*{5.3}}%
+\put(352,54){\color{brick}\circle*{5.3}}%
+\put(360.8,54){\color{mist}\circle*{5.3}}%
+\put(369.6,54){\color{mist}\circle*{5.3}}%
+\put(378.4,54){\color{mist}\circle*{5.3}}%
+\put(387.2,54){\color{mist}\circle*{5.3}}%
+\put(393.2,51.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,67){\makebox(0,0)[r]{\color{grayink}{\footnotesize $9$}}}%
+\put(41.2,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,67){\color{mist}\circle*{5.3}}%
+\put(61.6,67){\color{mist}\circle*{5.3}}%
+\put(70.4,67){\color{mist}\circle*{5.3}}%
+\put(79.2,67){\color{mist}\circle*{5.3}}%
+\put(88,67){\color{mist}\circle*{5.3}}%
+\put(96.8,67){\color{brick}\circle*{5.3}}%
+\put(105.6,67){\color{lake}\circle*{5.3}}%
+\put(111.6,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,67){\color{mist}\circle*{5.3}}%
+\put(132,67){\color{mist}\circle*{5.3}}%
+\put(140.8,67){\color{mist}\circle*{5.3}}%
+\put(149.6,67){\color{mist}\circle*{5.3}}%
+\put(158.4,67){\color{brick}\circle*{5.3}}%
+\put(167.2,67){\color{lake}\circle*{5.3}}%
+\put(176,67){\color{lake}\circle*{5.3}}%
+\put(182,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,67){\color{mist}\circle*{5.3}}%
+\put(202.4,67){\color{mist}\circle*{5.3}}%
+\put(211.2,67){\color{mist}\circle*{5.3}}%
+\put(220,67){\color{lake}\circle*{5.3}}%
+\put(228.8,67){\color{lake}\circle*{5.3}}%
+\put(237.6,67){\color{lake}\circle*{5.3}}%
+\put(246.4,67){\color{mist}\circle*{5.3}}%
+\put(252.4,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,67){\color{mist}\circle*{5.3}}%
+\put(272.8,67){\color{mist}\circle*{5.3}}%
+\put(281.6,67){\color{lake}\circle*{5.3}}%
+\put(290.4,67){\color{lake}\circle*{5.3}}%
+\put(299.2,67){\color{lake}\circle*{5.3}}%
+\put(308,67){\color{mist}\circle*{5.3}}%
+\put(316.8,67){\color{mist}\circle*{5.3}}%
+\put(322.8,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,67){\color{mist}\circle*{5.3}}%
+\put(343.2,67){\color{lake}\circle*{5.3}}%
+\put(352,67){\color{lake}\circle*{5.3}}%
+\put(360.8,67){\color{lake}\circle*{5.3}}%
+\put(369.6,67){\color{mist}\circle*{5.3}}%
+\put(378.4,67){\color{mist}\circle*{5.3}}%
+\put(387.2,67){\color{mist}\circle*{5.3}}%
+\put(393.2,64.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,80){\makebox(0,0)[r]{\color{grayink}{\footnotesize $10$}}}%
+\put(41.2,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,80){\color{mist}\circle*{5.3}}%
+\put(61.6,80){\color{mist}\circle*{5.3}}%
+\put(70.4,80){\color{mist}\circle*{5.3}}%
+\put(79.2,80){\color{mist}\circle*{5.3}}%
+\put(88,80){\color{mist}\circle*{5.3}}%
+\put(96.8,80){\color{brick}\circle*{5.3}}%
+\put(105.6,80){\color{lake}\circle*{5.3}}%
+\put(111.6,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,80){\color{mist}\circle*{5.3}}%
+\put(132,80){\color{mist}\circle*{5.3}}%
+\put(140.8,80){\color{mist}\circle*{5.3}}%
+\put(149.6,80){\color{mist}\circle*{5.3}}%
+\put(158.4,80){\color{lake}\circle*{5.3}}%
+\put(167.2,80){\color{lake}\circle*{5.3}}%
+\put(176,80){\color{lake}\circle*{5.3}}%
+\put(182,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,80){\color{mist}\circle*{5.3}}%
+\put(202.4,80){\color{mist}\circle*{5.3}}%
+\put(211.2,80){\color{mist}\circle*{5.3}}%
+\put(220,80){\color{lake}\circle*{5.3}}%
+\put(228.8,80){\color{lake}\circle*{5.3}}%
+\put(237.6,80){\color{lake}\circle*{5.3}}%
+\put(246.4,80){\color{lake}\circle*{5.3}}%
+\put(252.4,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,80){\color{mist}\circle*{5.3}}%
+\put(272.8,80){\color{mist}\circle*{5.3}}%
+\put(281.6,80){\color{lake}\circle*{5.3}}%
+\put(290.4,80){\color{lake}\circle*{5.3}}%
+\put(299.2,80){\color{lake}\circle*{5.3}}%
+\put(308,80){\color{lake}\circle*{5.3}}%
+\put(316.8,80){\color{mist}\circle*{5.3}}%
+\put(322.8,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,80){\color{mist}\circle*{5.3}}%
+\put(343.2,80){\color{lake}\circle*{5.3}}%
+\put(352,80){\color{lake}\circle*{5.3}}%
+\put(360.8,80){\color{lake}\circle*{5.3}}%
+\put(369.6,80){\color{lake}\circle*{5.3}}%
+\put(378.4,80){\color{mist}\circle*{5.3}}%
+\put(387.2,80){\color{mist}\circle*{5.3}}%
+\put(393.2,77.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,93){\makebox(0,0)[r]{\color{grayink}{\footnotesize $11$}}}%
+\put(41.2,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,93){\color{mist}\circle*{5.3}}%
+\put(61.6,93){\color{mist}\circle*{5.3}}%
+\put(70.4,93){\color{mist}\circle*{5.3}}%
+\put(79.2,93){\color{mist}\circle*{5.3}}%
+\put(88,93){\color{mist}\circle*{5.3}}%
+\put(96.8,93){\color{brick}\circle*{5.3}}%
+\put(105.6,93){\color{lake}\circle*{5.3}}%
+\put(111.6,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,93){\color{mist}\circle*{5.3}}%
+\put(132,93){\color{mist}\circle*{5.3}}%
+\put(140.8,93){\color{mist}\circle*{5.3}}%
+\put(149.6,93){\color{mist}\circle*{5.3}}%
+\put(158.4,93){\color{lake}\circle*{5.3}}%
+\put(167.2,93){\color{lake}\circle*{5.3}}%
+\put(176,93){\color{lake}\circle*{5.3}}%
+\put(182,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,93){\color{mist}\circle*{5.3}}%
+\put(202.4,93){\color{mist}\circle*{5.3}}%
+\put(211.2,93){\color{mist}\circle*{5.3}}%
+\put(220,93){\color{lake}\circle*{5.3}}%
+\put(228.8,93){\color{lake}\circle*{5.3}}%
+\put(237.6,93){\color{lake}\circle*{5.3}}%
+\put(246.4,93){\color{lake}\circle*{5.3}}%
+\put(252.4,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,93){\color{mist}\circle*{5.3}}%
+\put(272.8,93){\color{mist}\circle*{5.3}}%
+\put(281.6,93){\color{lake}\circle*{5.3}}%
+\put(290.4,93){\color{lake}\circle*{5.3}}%
+\put(299.2,93){\color{lake}\circle*{5.3}}%
+\put(308,93){\color{lake}\circle*{5.3}}%
+\put(316.8,93){\color{lake}\circle*{5.3}}%
+\put(322.8,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,93){\color{mist}\circle*{5.3}}%
+\put(343.2,93){\color{lake}\circle*{5.3}}%
+\put(352,93){\color{lake}\circle*{5.3}}%
+\put(360.8,93){\color{lake}\circle*{5.3}}%
+\put(369.6,93){\color{lake}\circle*{5.3}}%
+\put(378.4,93){\color{lake}\circle*{5.3}}%
+\put(387.2,93){\color{mist}\circle*{5.3}}%
+\put(393.2,90.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,106){\makebox(0,0)[r]{\color{grayink}{\footnotesize $12$}}}%
+\put(41.2,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,106){\color{mist}\circle*{5.3}}%
+\put(61.6,106){\color{mist}\circle*{5.3}}%
+\put(70.4,106){\color{mist}\circle*{5.3}}%
+\put(79.2,106){\color{mist}\circle*{5.3}}%
+\put(88,106){\color{mist}\circle*{5.3}}%
+\put(96.8,106){\color{brick}\circle*{5.3}}%
+\put(105.6,106){\color{lake}\circle*{5.3}}%
+\put(111.6,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,106){\color{mist}\circle*{5.3}}%
+\put(132,106){\color{mist}\circle*{5.3}}%
+\put(140.8,106){\color{mist}\circle*{5.3}}%
+\put(149.6,106){\color{mist}\circle*{5.3}}%
+\put(158.4,106){\color{lake}\circle*{5.3}}%
+\put(167.2,106){\color{lake}\circle*{5.3}}%
+\put(176,106){\color{lake}\circle*{5.3}}%
+\put(182,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,106){\color{mist}\circle*{5.3}}%
+\put(202.4,106){\color{mist}\circle*{5.3}}%
+\put(211.2,106){\color{mist}\circle*{5.3}}%
+\put(220,106){\color{lake}\circle*{5.3}}%
+\put(228.8,106){\color{lake}\circle*{5.3}}%
+\put(237.6,106){\color{lake}\circle*{5.3}}%
+\put(246.4,106){\color{lake}\circle*{5.3}}%
+\put(252.4,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,106){\color{mist}\circle*{5.3}}%
+\put(272.8,106){\color{mist}\circle*{5.3}}%
+\put(281.6,106){\color{lake}\circle*{5.3}}%
+\put(290.4,106){\color{lake}\circle*{5.3}}%
+\put(299.2,106){\color{lake}\circle*{5.3}}%
+\put(308,106){\color{lake}\circle*{5.3}}%
+\put(316.8,106){\color{lake}\circle*{5.3}}%
+\put(322.8,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,106){\color{mist}\circle*{5.3}}%
+\put(343.2,106){\color{lake}\circle*{5.3}}%
+\put(352,106){\color{lake}\circle*{5.3}}%
+\put(360.8,106){\color{lake}\circle*{5.3}}%
+\put(369.6,106){\color{lake}\circle*{5.3}}%
+\put(378.4,106){\color{lake}\circle*{5.3}}%
+\put(387.2,106){\color{lake}\circle*{5.3}}%
+\put(393.2,103.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,119){\makebox(0,0)[r]{\color{grayink}{\footnotesize $13$}}}%
+\put(41.2,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,119){\color{mist}\circle*{5.3}}%
+\put(61.6,119){\color{mist}\circle*{5.3}}%
+\put(70.4,119){\color{mist}\circle*{5.3}}%
+\put(79.2,119){\color{mist}\circle*{5.3}}%
+\put(88,119){\color{mist}\circle*{5.3}}%
+\put(96.8,119){\color{lake}\circle*{5.3}}%
+\put(105.6,119){\color{lake}\circle*{5.3}}%
+\put(111.6,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,119){\color{mist}\circle*{5.3}}%
+\put(132,119){\color{mist}\circle*{5.3}}%
+\put(140.8,119){\color{mist}\circle*{5.3}}%
+\put(149.6,119){\color{mist}\circle*{5.3}}%
+\put(158.4,119){\color{lake}\circle*{5.3}}%
+\put(167.2,119){\color{lake}\circle*{5.3}}%
+\put(176,119){\color{lake}\circle*{5.3}}%
+\put(182,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,119){\color{mist}\circle*{5.3}}%
+\put(202.4,119){\color{mist}\circle*{5.3}}%
+\put(211.2,119){\color{mist}\circle*{5.3}}%
+\put(220,119){\color{lake}\circle*{5.3}}%
+\put(228.8,119){\color{lake}\circle*{5.3}}%
+\put(237.6,119){\color{lake}\circle*{5.3}}%
+\put(246.4,119){\color{lake}\circle*{5.3}}%
+\put(252.4,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,119){\color{mist}\circle*{5.3}}%
+\put(272.8,119){\color{mist}\circle*{5.3}}%
+\put(281.6,119){\color{lake}\circle*{5.3}}%
+\put(290.4,119){\color{lake}\circle*{5.3}}%
+\put(299.2,119){\color{lake}\circle*{5.3}}%
+\put(308,119){\color{lake}\circle*{5.3}}%
+\put(316.8,119){\color{lake}\circle*{5.3}}%
+\put(322.8,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,119){\color{mist}\circle*{5.3}}%
+\put(343.2,119){\color{lake}\circle*{5.3}}%
+\put(352,119){\color{lake}\circle*{5.3}}%
+\put(360.8,119){\color{lake}\circle*{5.3}}%
+\put(369.6,119){\color{lake}\circle*{5.3}}%
+\put(378.4,119){\color{lake}\circle*{5.3}}%
+\put(387.2,119){\color{lake}\circle*{5.3}}%
+\put(393.2,116.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(27,132){\makebox(0,0)[r]{\color{grayink}{\footnotesize $14$}}}%
+\put(41.2,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(52.8,132){\color{mist}\circle*{5.3}}%
+\put(61.6,132){\color{mist}\circle*{5.3}}%
+\put(70.4,132){\color{mist}\circle*{5.3}}%
+\put(79.2,132){\color{mist}\circle*{5.3}}%
+\put(88,132){\color{mist}\circle*{5.3}}%
+\put(96.8,132){\color{lake}\circle*{5.3}}%
+\put(105.6,132){\color{lake}\circle*{5.3}}%
+\put(111.6,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(123.2,132){\color{mist}\circle*{5.3}}%
+\put(132,132){\color{mist}\circle*{5.3}}%
+\put(140.8,132){\color{mist}\circle*{5.3}}%
+\put(149.6,132){\color{mist}\circle*{5.3}}%
+\put(158.4,132){\color{lake}\circle*{5.3}}%
+\put(167.2,132){\color{lake}\circle*{5.3}}%
+\put(176,132){\color{lake}\circle*{5.3}}%
+\put(182,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(193.6,132){\color{mist}\circle*{5.3}}%
+\put(202.4,132){\color{mist}\circle*{5.3}}%
+\put(211.2,132){\color{mist}\circle*{5.3}}%
+\put(220,132){\color{lake}\circle*{5.3}}%
+\put(228.8,132){\color{lake}\circle*{5.3}}%
+\put(237.6,132){\color{lake}\circle*{5.3}}%
+\put(246.4,132){\color{lake}\circle*{5.3}}%
+\put(252.4,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(264,132){\color{mist}\circle*{5.3}}%
+\put(272.8,132){\color{mist}\circle*{5.3}}%
+\put(281.6,132){\color{lake}\circle*{5.3}}%
+\put(290.4,132){\color{lake}\circle*{5.3}}%
+\put(299.2,132){\color{lake}\circle*{5.3}}%
+\put(308,132){\color{lake}\circle*{5.3}}%
+\put(316.8,132){\color{lake}\circle*{5.3}}%
+\put(322.8,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(334.4,132){\color{mist}\circle*{5.3}}%
+\put(343.2,132){\color{lake}\circle*{5.3}}%
+\put(352,132){\color{lake}\circle*{5.3}}%
+\put(360.8,132){\color{lake}\circle*{5.3}}%
+\put(369.6,132){\color{lake}\circle*{5.3}}%
+\put(378.4,132){\color{lake}\circle*{5.3}}%
+\put(387.2,132){\color{lake}\circle*{5.3}}%
+\put(393.2,129.2){\color{lake}\rule{5.6pt}{5.6pt}}%
+\put(44,26){\makebox(0,0){\color{black}{\footnotesize $1$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(44,32)(44,34)}%
+\put(114.4,26){\makebox(0,0){\color{black}{\footnotesize $2$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(114.4,32)(114.4,34)}%
+\put(184.8,26){\makebox(0,0){\color{black}{\footnotesize $3$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(184.8,32)(184.8,34)}%
+\put(255.2,26){\makebox(0,0){\color{black}{\footnotesize $4$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(255.2,32)(255.2,34)}%
+\put(325.6,26){\makebox(0,0){\color{black}{\footnotesize $5$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(325.6,32)(325.6,34)}%
+\put(396,26){\makebox(0,0){\color{black}{\footnotesize $6$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(396,32)(396,34)}%
+\put(412,26){\makebox(0,0){\color{black}$s$}}%
+\put(26,148){\makebox(0,0)[r]{\color{grayink}$n$}}%
+\put(21,8){\color{lake}\circle*{6}}%
+\put(30,8){\makebox(0,0)[l]{\color{black}{\footnotesize constant sum}}}%
+\put(139,8){\color{brick}\circle*{6}}%
+\put(148,8){\makebox(0,0)[l]{\color{black}{\footnotesize overlap fails}}}%
+\put(257,8){\color{mist}\circle*{6}}%
+\put(266,8){\makebox(0,0)[l]{\color{black}{\footnotesize support fails}}}%
+\end{picture}
+\end{center}
+
+{\footnotesize\noindent\textbf{Figure 1.} Base seven. Each symbol represents a choice $p=s/n$ with $s$ spaced by $1/8$. Squares are integral sums. The orange dots pass the support test and fail the second condition in \eqref{eq:binary}.\par}
+\end{minipage}\par\medskip
+
+
+\begin{corollary}\label{cor:edge}
+For $2\le\ell\le b$ and $p=\ell b/((b+1)n)\in(0,1)$, the criterion reduces to
+\[
+                   n\ \ge\ \frac{\ell b^2}{(\ell-1)(b+1)} .
+\]
+For example, when $\ell=2$ the first admissible order in this family is $2b-1$.
+\end{corollary}
+
+Indeed $r=0$ and $d=\ell$. On rearranging the variance inequality one gets the displayed bound, which exceeds $b$. The bias changes with $n$ here. Section~\ref{sec:simplex} also gives exact orders for fixed vector laws.
+
+
+\subsection*{A construction at the first admissible order}
+Keep $s=3/2$ and $b=3$, and increase $n$ to five. The bias is now $3/10$. Choose one of the following arrays with the probability indicated, then permute all five rows uniformly.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(424,144)%
+\put(66,136){\makebox(0,0){\color{black}{\footnotesize First count two}}}%
+\put(55,118){\makebox(0,0){\color{grayink}$U$}}%
+\put(77,118){\makebox(0,0){\color{grayink}$V$}}%
+\put(45,93.5){\color{lake}\rule{20pt}{15pt}}%
+\put(55,101){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(67,93.5){\color{sky}\rule{20pt}{15pt}}%
+\put(77,101){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(45,76.5){\color{lake}\rule{20pt}{15pt}}%
+\put(55,84){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(67,76.5){\color{sky}\rule{20pt}{15pt}}%
+\put(77,84){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(45,59.5){\color{sky}\rule{20pt}{15pt}}%
+\put(55,67){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(67,59.5){\color{sky}\rule{20pt}{15pt}}%
+\put(77,67){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(45,42.5){\color{sky}\rule{20pt}{15pt}}%
+\put(55,50){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(67,42.5){\color{sky}\rule{20pt}{15pt}}%
+\put(77,50){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(45,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(55,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(67,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(77,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(66,11){\makebox(0,0){\color{black}$1/2$}}%
+\put(212,136){\makebox(0,0){\color{black}{\footnotesize One overlap}}}%
+\put(201,118){\makebox(0,0){\color{grayink}$U$}}%
+\put(223,118){\makebox(0,0){\color{grayink}$V$}}%
+\put(191,93.5){\color{brick}\rule{20pt}{15pt}}%
+\put(201,101){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(213,93.5){\color{brick}\rule{20pt}{15pt}}%
+\put(223,101){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(191,76.5){\color{sky}\rule{20pt}{15pt}}%
+\put(201,84){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(213,76.5){\color{lake}\rule{20pt}{15pt}}%
+\put(223,84){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(191,59.5){\color{sky}\rule{20pt}{15pt}}%
+\put(201,67){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(213,59.5){\color{lake}\rule{20pt}{15pt}}%
+\put(223,67){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(191,42.5){\color{sky}\rule{20pt}{15pt}}%
+\put(201,50){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(213,42.5){\color{sky}\rule{20pt}{15pt}}%
+\put(223,50){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(191,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(201,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(213,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(223,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(212,11){\makebox(0,0){\color{black}$9/20$}}%
+\put(350,136){\makebox(0,0){\color{black}{\footnotesize No overlap}}}%
+\put(339,118){\makebox(0,0){\color{grayink}$U$}}%
+\put(361,118){\makebox(0,0){\color{grayink}$V$}}%
+\put(329,93.5){\color{lake}\rule{20pt}{15pt}}%
+\put(339,101){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(351,93.5){\color{sky}\rule{20pt}{15pt}}%
+\put(361,101){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(329,76.5){\color{sky}\rule{20pt}{15pt}}%
+\put(339,84){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(351,76.5){\color{lake}\rule{20pt}{15pt}}%
+\put(361,84){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(329,59.5){\color{sky}\rule{20pt}{15pt}}%
+\put(339,67){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(351,59.5){\color{lake}\rule{20pt}{15pt}}%
+\put(361,67){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(329,42.5){\color{sky}\rule{20pt}{15pt}}%
+\put(339,50){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(351,42.5){\color{lake}\rule{20pt}{15pt}}%
+\put(361,50){\makebox(0,0){\color{white}{\footnotesize $1$}}}%
+\put(329,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(339,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(351,25.5){\color{sky}\rule{20pt}{15pt}}%
+\put(361,33){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(350,11){\makebox(0,0){\color{black}$1/20$}}%
+\end{picture}
+\end{center}
+
+{\footnotesize\noindent\textbf{Figure 2.} Every displayed pair of columns has $3\sum U_i+\sum V_i=6$. The only case with a row of type $11$ is the middle one. A common row permutation preserves the overlap.\par}
+\end{minipage}\par\medskip
+
+\medskip
+
+Both columns have expected count $3/2$. A particular row receives two ones with probability $(9/20)/5=9/100$. This is the product of its marginal probabilities. The two bits in the row are therefore independent. Independent copies of this pair of columns give the required infinite coupling.
+
+\subsection*{Background and plan}
+The question belongs to the theory of joint mixability, where one prescribes possibly different marginal laws and asks for a coupling on a hyperplane~\cite{WW}. The survey~\cite{survey} discusses the scope of the complete mixability problem. Work on detecting mixability includes numerical methods for finite approximations~\cite{PW}.
+
+For the law \eqref{eq:law}, the earlier paper~\cite{digits} uses randomized rounding to pass a discrepancy to the next column. It gives sufficient conditions and support obstructions at every prefix. It also classifies the symmetric Bernoulli law and uniform simplex laws when the alphabet size divides $b+1$. We use the same normalization. The pair construction in Appendix~\ref{app:pair} replaces the full-precision rounding problem on the grid by the single overlap test \eqref{eq:binary}. Section~\ref{sec:prefix} shows why even a strict quantile version of the unconditional prefix test can miss this obstruction.
+
+For simplexes we begin with two constructions. The first couples label counts across a pair. The other chooses independent random sets of labels and assigns their contributions to disjoint groups of rows. We then give a lifting argument in the base and explicit finite distributions for small alphabets. Finally we allow unequal Bernoulli biases and a real base. That result uses the equality case in a bound for an arbitrary event and remains valid for a class of nongeometric weights.
+
+
+\section{Uniform digits on a simplex}\label{sec:simplex}
+Fix integers $m,b\ge2$. For the coordinate vectors $e_1,\ldots,e_m$ write
+\[
+             Y=(b-1)\sum_{j\ge1} b^{-j}e_{L_j},
+       \qquad L_j\ \text{independent and uniform on }\{1,\ldots,m\}.
+\]
+One may apply an affine map sending these vertices to any affinely independent points. Joint mixability is unchanged since that map is invertible on their affine spans. The scalar projection on any one barycentric coordinate has parameter $1/m$.
+
+Set $t_0=0$ and define
+\begin{equation}\label{eq:residue}
+  t_j=(n+bt_{j-1})\bmod m,\qquad
+  h_j=(-t_j)\bmod m,\qquad H=\max_{j\ge1}h_j .
+\end{equation}
+Use residues $0,\ldots,m-1$. Iteration may stop at the first repeated state, since the entire subsequent sequence is then determined.
+\begin{theorem}\label{thm:uniform}
+If $Y$ is \CM, then $n>(b-1)H$. Conversely,
+\begin{equation}\label{eq:enough}
+                   n\ge (b-1)H+m
+\end{equation}
+suffices. In particular every $n\ge b(m-1)+1$ works. For each fixed residue of $n$ modulo $m$ these tests leave at most one undecided order.
+
+If $m\mid bn$, then $Y$ is \CM{} exactly when $n>(b-1)H$.
+
+If $m\mid (b+1)n$, write $t=n\bmod m$. Then $Y$ is \CM{} exactly when
+\begin{equation}\label{eq:unif}
+       t=0 \qquad\text{or}\qquad n\ge\max\{m,b+1,b(m-t)\}.
+\end{equation}
+\end{theorem}
+
+In particular the theorem determines every order for a fixed alphabet size dividing $b$ or $b+1$. The latter fixed-alphabet result was proved in~\cite{digits}. The two divisibility conditions here also apply to individual orders for other alphabet sizes. Appendix~\ref{app:simplex} proves the theorem.
+
+
+\begin{theorem}[Small alphabets]\label{thm:five}
+For $2\le m\le5$, every integer base $b\ge2$ and every $n\ge2$ the exact test is
+\begin{equation}\label{eq:five}
+ m\mid n
+ \quad\text{or}\quad
+ \big[n\ge m,\quad n>b,\quad n>(b-1)H\big].
+\end{equation}
+\end{theorem}
+
+The proof in Appendix~\ref{app:lift} uses finitely many arrays. We supply their integer weights and a short verifier. One list covers infinitely many bases. For a residue returning to zero, increasing $b$ by $m$ allows us to add $mH$ rows by a fixed rule, with the same distribution of digit words in each new row. All the rows must use the same relabelling. Separate relabellings could destroy the constant sum.
+
+\subsection*{A five-label example}
+In base three, the possible orders for five labels are
+\[
+                         5,\quad 8,\quad 9,\quad 10,\quad 11,\quad 12,\quad\ldots
+\]
+The table shows how the four nonzero residues enter. The zeros at the end of each orbit allow independent repetition. For the residue $3$ the largest deficit is only three. In particular $n=8$ works despite falling below the threshold for the other three classes.
+
+\begin{center}
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+$n\bmod5$ & $t_1,t_2,t_3,t_4$ & $H$ & Necessary & First order\\
+\midrule
+$1$ & $1,4,3,0$ & $4$ & $n>8$ & $11$\\
+$2$ & $2,3,1,0$ & $4$ & $n>8$ & $12$\\
+$3$ & $3,2,4,0$ & $3$ & $n>6$ & $8$\\
+$4$ & $4,1,2,0$ & $4$ & $n>8$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:reserve}
+Let $m\ge4$ divide $b+2$. Among $n\equiv1\pmod m$ the first possible order is
+\[
+                              n=b(m-1)-1.
+\]
+It is attained and all larger orders of this residue work.
+\end{proposition}
+Here there is a direct construction for all $m$ in the statement. For instance, it proves order eleven in the five-label example without a finite search. It also handles the four-label case in which the residues do not return to zero. The first two columns are coupled in such a way that the pair seen by certain rows gives no information about the label they will receive in the third column. Appendix~\ref{app:reserve} gives the details.
+
+\subsection*{Two ways to assign the labels}
+For $b=3,m=6,n=9$, Theorem~\ref{thm:uniform} applies because $6$ divides $4\cdot9$. Assign three labels twice in the first column and each remaining label once. The second column is forced if we require the same weighted count for each label.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(424,114)%
+\put(75,101){\makebox(0,0){\color{black}$1$}}%
+\put(49,63){\color{sky}\rule{52pt}{24pt}}%
+\put(69.5,75){\color{lake}\circle*{7}}%
+\put(80.5,75){\color{lake}\circle*{7}}%
+\put(49,33){\color{sky}\rule{52pt}{24pt}}%
+\put(75,45){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(75,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(135,101){\makebox(0,0){\color{black}$2$}}%
+\put(109,63){\color{sky}\rule{52pt}{24pt}}%
+\put(129.5,75){\color{lake}\circle*{7}}%
+\put(140.5,75){\color{lake}\circle*{7}}%
+\put(109,33){\color{sky}\rule{52pt}{24pt}}%
+\put(135,45){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(135,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(195,101){\makebox(0,0){\color{black}$3$}}%
+\put(169,63){\color{sky}\rule{52pt}{24pt}}%
+\put(189.5,75){\color{lake}\circle*{7}}%
+\put(200.5,75){\color{lake}\circle*{7}}%
+\put(169,33){\color{sky}\rule{52pt}{24pt}}%
+\put(195,45){\makebox(0,0){\color{grayink}{\footnotesize $0$}}}%
+\put(195,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(255,101){\makebox(0,0){\color{black}$4$}}%
+\put(229,63){\color{sky}\rule{52pt}{24pt}}%
+\put(255,75){\color{lake}\circle*{7}}%
+\put(229,33){\color{sky}\rule{52pt}{24pt}}%
+\put(244,45){\color{brick}\circle*{7}}%
+\put(255,45){\color{brick}\circle*{7}}%
+\put(266,45){\color{brick}\circle*{7}}%
+\put(255,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(315,101){\makebox(0,0){\color{black}$5$}}%
+\put(289,63){\color{sky}\rule{52pt}{24pt}}%
+\put(315,75){\color{lake}\circle*{7}}%
+\put(289,33){\color{sky}\rule{52pt}{24pt}}%
+\put(304,45){\color{brick}\circle*{7}}%
+\put(315,45){\color{brick}\circle*{7}}%
+\put(326,45){\color{brick}\circle*{7}}%
+\put(315,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(375,101){\makebox(0,0){\color{black}$6$}}%
+\put(349,63){\color{sky}\rule{52pt}{24pt}}%
+\put(375,75){\color{lake}\circle*{7}}%
+\put(349,33){\color{sky}\rule{52pt}{24pt}}%
+\put(364,45){\color{brick}\circle*{7}}%
+\put(375,45){\color{brick}\circle*{7}}%
+\put(386,45){\color{brick}\circle*{7}}%
+\put(375,13){\makebox(0,0){\color{grayink}$6$}}%
+\put(9,101){\makebox(0,0)[l]{\color{black}{\footnotesize label}}}%
+\put(25,75){\makebox(0,0){\color{black}$K$}}%
+\put(25,45){\makebox(0,0){\color{black}$J$}}%
+\put(23,13){\makebox(0,0){\color{black}{\footnotesize $3K+J$}}}%
+\end{picture}
+\end{center}
+
+{\footnotesize\noindent\textbf{Figure 3.} Each dot represents a row carrying the indicated label in the column. A first count of two leaves no place for that label in the second column.\par}
+\end{minipage}\par\medskip
+
+\medskip
+
+Separate uniform permutations of the two columns give one agreement on average. The largest possible number is three. Choose maximal agreement with probability $1/4$ and separate permutations otherwise. The expected number is now $3/2$, as required for nine rows with independent digits on six labels. A common uniform permutation of the positions and another of the label names turn that scalar expectation into the product law in each row.
+
+The other construction works even when the residue sequence does not return to zero. Its central feature is that the set of labels chosen at a given time supplies digits in two successive columns, in different rows.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(424,129)%
+\put(28,103){\makebox(0,0){\color{black}{\footnotesize $1$}}}%
+\put(45,97){\color{sky}\rule{18pt}{12pt}}%
+\put(54,119){\makebox(0,0){\color{grayink}{\scriptsize $1$}}}%
+\put(65,97){\color{sky}\rule{18pt}{12pt}}%
+\put(74,119){\makebox(0,0){\color{grayink}{\scriptsize $2$}}}%
+\put(85,97){\color{sky}\rule{18pt}{12pt}}%
+\put(94,119){\makebox(0,0){\color{grayink}{\scriptsize $3$}}}%
+\put(105,97){\color{sky}\rule{18pt}{12pt}}%
+\put(114,119){\makebox(0,0){\color{grayink}{\scriptsize $4$}}}%
+\put(125,97){\color{sky}\rule{18pt}{12pt}}%
+\put(134,119){\makebox(0,0){\color{grayink}{\scriptsize $5$}}}%
+\put(145,97){\color{sky}\rule{18pt}{12pt}}%
+\put(154,119){\makebox(0,0){\color{grayink}{\scriptsize $6$}}}%
+\put(165,97){\color{sky}\rule{18pt}{12pt}}%
+\put(174,119){\makebox(0,0){\color{grayink}{\scriptsize $7$}}}%
+\put(185,97){\color{sky}\rule{18pt}{12pt}}%
+\put(194,119){\makebox(0,0){\color{grayink}{\scriptsize $8$}}}%
+\put(205,97){\color{sky}\rule{18pt}{12pt}}%
+\put(214,119){\makebox(0,0){\color{grayink}{\scriptsize $9$}}}%
+\put(225,97){\color{sky}\rule{18pt}{12pt}}%
+\put(234,119){\makebox(0,0){\color{grayink}{\scriptsize $10$}}}%
+\put(245,97){\color{sky}\rule{18pt}{12pt}}%
+\put(254,119){\makebox(0,0){\color{grayink}{\scriptsize $11$}}}%
+\put(265,97){\color{sky}\rule{18pt}{12pt}}%
+\put(274,119){\makebox(0,0){\color{grayink}{\scriptsize $12$}}}%
+\put(285,97){\color{sky}\rule{18pt}{12pt}}%
+\put(294,119){\makebox(0,0){\color{grayink}{\scriptsize $13$}}}%
+\put(305,97){\color{sky}\rule{18pt}{12pt}}%
+\put(314,119){\makebox(0,0){\color{grayink}{\scriptsize $14$}}}%
+\put(325,97){\color{sky}\rule{18pt}{12pt}}%
+\put(334,119){\makebox(0,0){\color{grayink}{\scriptsize $15$}}}%
+\put(345,97){\color{brick}\rule{18pt}{12pt}}%
+\put(354,119){\makebox(0,0){\color{grayink}{\scriptsize $16$}}}%
+\put(394,103){\makebox(0,0){\color{black}{\footnotesize $1$}}}%
+\put(28,87){\makebox(0,0){\color{black}{\footnotesize $2$}}}%
+\put(45,81){\color{lake}\rule{18pt}{12pt}}%
+\put(65,81){\color{lake}\rule{18pt}{12pt}}%
+\put(85,81){\color{lake}\rule{18pt}{12pt}}%
+\put(105,81){\color{lake}\rule{18pt}{12pt}}%
+\put(125,81){\color{lake}\rule{18pt}{12pt}}%
+\put(145,81){\color{lake}\rule{18pt}{12pt}}%
+\put(165,81){\color{lake}\rule{18pt}{12pt}}%
+\put(185,81){\color{lake}\rule{18pt}{12pt}}%
+\put(205,81){\color{lake}\rule{18pt}{12pt}}%
+\put(225,81){\color{lake}\rule{18pt}{12pt}}%
+\put(245,81){\color{lake}\rule{18pt}{12pt}}%
+\put(265,81){\color{lake}\rule{18pt}{12pt}}%
+\put(285,81){\color{brick}\rule{18pt}{12pt}}%
+\put(305,81){\color{brick}\rule{18pt}{12pt}}%
+\put(325,81){\color{brick}\rule{18pt}{12pt}}%
+\put(345,81){\color{brick}\rule{18pt}{12pt}}%
+\put(394,87){\makebox(0,0){\color{black}{\footnotesize $4$}}}%
+\put(28,71){\makebox(0,0){\color{black}{\footnotesize $3$}}}%
+\put(45,65){\color{lake}\rule{18pt}{12pt}}%
+\put(65,65){\color{lake}\rule{18pt}{12pt}}%
+\put(85,65){\color{lake}\rule{18pt}{12pt}}%
+\put(105,65){\color{sky}\rule{18pt}{12pt}}%
+\put(125,65){\color{sky}\rule{18pt}{12pt}}%
+\put(145,65){\color{sky}\rule{18pt}{12pt}}%
+\put(165,65){\color{sky}\rule{18pt}{12pt}}%
+\put(185,65){\color{sky}\rule{18pt}{12pt}}%
+\put(205,65){\color{sky}\rule{18pt}{12pt}}%
+\put(225,65){\color{sky}\rule{18pt}{12pt}}%
+\put(245,65){\color{sky}\rule{18pt}{12pt}}%
+\put(265,65){\color{sky}\rule{18pt}{12pt}}%
+\put(285,65){\color{sky}\rule{18pt}{12pt}}%
+\put(305,65){\color{brick}\rule{18pt}{12pt}}%
+\put(325,65){\color{brick}\rule{18pt}{12pt}}%
+\put(345,65){\color{brick}\rule{18pt}{12pt}}%
+\put(394,71){\makebox(0,0){\color{black}{\footnotesize $3$}}}%
+\put(28,55){\makebox(0,0){\color{black}{\footnotesize $4$}}}%
+\put(45,49){\color{lake}\rule{18pt}{12pt}}%
+\put(65,49){\color{lake}\rule{18pt}{12pt}}%
+\put(85,49){\color{lake}\rule{18pt}{12pt}}%
+\put(105,49){\color{lake}\rule{18pt}{12pt}}%
+\put(125,49){\color{lake}\rule{18pt}{12pt}}%
+\put(145,49){\color{lake}\rule{18pt}{12pt}}%
+\put(165,49){\color{sky}\rule{18pt}{12pt}}%
+\put(185,49){\color{sky}\rule{18pt}{12pt}}%
+\put(205,49){\color{sky}\rule{18pt}{12pt}}%
+\put(225,49){\color{sky}\rule{18pt}{12pt}}%
+\put(245,49){\color{sky}\rule{18pt}{12pt}}%
+\put(265,49){\color{sky}\rule{18pt}{12pt}}%
+\put(285,49){\color{sky}\rule{18pt}{12pt}}%
+\put(305,49){\color{sky}\rule{18pt}{12pt}}%
+\put(325,49){\color{sky}\rule{18pt}{12pt}}%
+\put(345,49){\color{sky}\rule{18pt}{12pt}}%
+\put(394,55){\makebox(0,0){\color{black}{\footnotesize $0$}}}%
+\put(28,39){\makebox(0,0){\color{black}{\footnotesize $5$}}}%
+\put(45,33){\color{sky}\rule{18pt}{12pt}}%
+\put(65,33){\color{sky}\rule{18pt}{12pt}}%
+\put(85,33){\color{sky}\rule{18pt}{12pt}}%
+\put(105,33){\color{sky}\rule{18pt}{12pt}}%
+\put(125,33){\color{sky}\rule{18pt}{12pt}}%
+\put(145,33){\color{sky}\rule{18pt}{12pt}}%
+\put(165,33){\color{sky}\rule{18pt}{12pt}}%
+\put(185,33){\color{sky}\rule{18pt}{12pt}}%
+\put(205,33){\color{sky}\rule{18pt}{12pt}}%
+\put(225,33){\color{sky}\rule{18pt}{12pt}}%
+\put(245,33){\color{sky}\rule{18pt}{12pt}}%
+\put(265,33){\color{sky}\rule{18pt}{12pt}}%
+\put(285,33){\color{sky}\rule{18pt}{12pt}}%
+\put(305,33){\color{sky}\rule{18pt}{12pt}}%
+\put(325,33){\color{sky}\rule{18pt}{12pt}}%
+\put(345,33){\color{brick}\rule{18pt}{12pt}}%
+\put(394,39){\makebox(0,0){\color{black}{\footnotesize $1$}}}%
+\put(28,119){\makebox(0,0){\color{black}$j$}}%
+\put(394,119){\makebox(0,0){\color{black}$t_j$}}%
+\put(40,8){\color{lake}\rule{9pt}{9pt}}%
+\put(54,12){\makebox(0,0)[l]{\color{black}{\footnotesize previous subset}}}%
+\put(172,8){\color{sky}\rule{9pt}{9pt}}%
+\put(186,12){\makebox(0,0)[l]{\color{black}{\footnotesize balanced}}}%
+\put(275,8){\color{brick}\rule{9pt}{9pt}}%
+\put(289,12){\makebox(0,0)[l]{\color{black}{\footnotesize new subset}}}%
+\end{picture}
+\end{center}
+
+{\footnotesize\noindent\textbf{Figure 4.} The parameters are $b=3,m=5,n=16$. Each horizontal line represents a column of the digit array. The numbered positions across the top are the rows. In column $j$ the last $t_j$ rows receive the new labels. The first $bh_{j-1}$ rows receive $b$ copies of each label absent from the preceding draw, when that draw was nonempty. Each light blue group receives every label equally often.\par}
+\end{minipage}\par\medskip
+
+\medskip
+
+In line two of Figure 4 the old draw was a singleton. Its complement has four labels, hence twelve entries. The singleton was placed at position sixteen in line one, so it is never observed twice by one row. Line three uses just three entries from the previous choice. The other thirteen positions accommodate three fresh labels and two full alphabets.
+
+
+\section{Unequal biases and a real base}\label{sec:unequal}
+For joint mixability the rows may have different laws. The sum must be the sum of their means. With a small number of rows, only an arithmetic condition remains.
+\begin{theorem}\label{thm:small}
+Let $b\ge3$ be real, $n\le b$ and $0<p_i<1$. The laws $X_{b,p_i}$, $1\le i\le n$, are jointly mixable if and only if $\sum_i p_i$ is an integer.
+
+More generally, use positive common weights summing to one, one of them $c=(b-1)/b$, with every other weight at most $c/b$. Assume infinitely many positive weights. Replace \eqref{eq:law} in each row by the corresponding weighted sum of independent bits. The same conclusion holds.
+\end{theorem}
+
+The order of these weights is immaterial. The first theorem for the rational grid gave a restriction on how two sets of ones can overlap. Here the question is how far a row can move its tail mean on an event $A$. In the one remaining equality case $n=b$, the event must be independent of the leading digit in each row separately. But $A$ records the leading count. The proof is in Appendix~\ref{app:small}.
+
+\begin{corollary}\label{cor:cat}
+For the weights of Theorem~\ref{thm:small}, let row $i$ use independent labels of law $(p_{i1},\ldots,p_{im})$ on common affinely independent vertices. Allow zero entries. Suppose each label has a probability strictly between zero and one in at most $b$ rows. The laws are jointly mixable if and only if $\sum_i p_{ia}$ is integral for every label $a$.
+\end{corollary}
+Indeed projection onto each coordinate leaves at most $b$ nondeterministic rows. Integral column totals permit a random label assignment with those totals and the prescribed marginals, as shown in Appendix~\ref{app:small}. Repeat independently at each digit.
+
+\subsection*{An example}
+Take $b=3$ and six rows indexed by the edges of a tetrahedron. Each row uses the endpoints of its own edge. Orient every edge. At a cycle of three vertices give the head probability $2/3$ and the tail $1/3$. On the other three edges give the fourth vertex probability $1/3$. The fourth vertex then has total one. Each of the other totals is $1+2/3$, so the coupling is impossible even though six exceeds the base. Instead, change only the cycle. Give the first vertex probability $1/6$ on both incident cycle edges and split the opposite edge evenly. The four totals become $1,2,2,1$, and the coupling exists.
+
+
+\section{A strict test at every prefix}\label{sec:prefix}
+Let $b\ge2$ be an integer. Write $Q_p$ for the increasing quantile of $X_{b,p}$, and put
+\[
+          J_p(t)=pt-\int_0^t Q_p(u)\,\dd u,\qquad 0\le t\le1 .
+\]
+The integral is the least expectation of $X_{b,p}$ on an event of probability $t$, without dividing by $t$. Thus $J_p(t)$ bounds how much a tail can offset a large prefix.
+
+\begin{proposition}\label{prop:quant}
+Put $s=\sum_i p_i$ with $0<p_i<1$. For each $j\ge1$ let $\alpha_j$ be the fractional part of $s(1+b+\cdots+b^{j-1})$. Joint mixability implies
+\begin{equation}\label{eq:strict}
+        \sum_i J_{p_i}(\alpha_j)>(b-1)\alpha_j(1-\alpha_j)
+                   \qquad(\alpha_j\ne0).
+\end{equation}
+For each $p$ the best constant in $J_p(t)\le C t(1-t)$ is $\max\{p,1-p,(b-1)/b\}$.
+\end{proposition}
+
+In the opening example the nonzero fractional parts all equal $1/2$. Inequality~\eqref{eq:strict} holds strictly, though a coupling is impossible.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(424,172)%
+\put(27,28){\makebox(0,0)[r]{\color{grayink}{\scriptsize $0.0$}}}%
+{\color{sky}\linethickness{0.8pt}\Line(35,28)(381,28)}%
+\put(27,62.6){\makebox(0,0)[r]{\color{grayink}{\scriptsize $0.2$}}}%
+{\color{sky}\linethickness{0.8pt}\Line(35,62.6)(381,62.6)}%
+\put(27,97.2){\makebox(0,0)[r]{\color{grayink}{\scriptsize $0.4$}}}%
+{\color{sky}\linethickness{0.8pt}\Line(35,97.2)(381,97.2)}%
+\put(27,131.8){\makebox(0,0)[r]{\color{grayink}{\scriptsize $0.6$}}}%
+{\color{sky}\linethickness{0.8pt}\Line(35,131.8)(381,131.8)}%
+\put(35,16){\makebox(0,0){\color{grayink}{\scriptsize $0$}}}%
+\put(121.5,16){\makebox(0,0){\color{grayink}{\scriptsize $0.25$}}}%
+\put(208,16){\makebox(0,0){\color{grayink}{\scriptsize $0.5$}}}%
+\put(294.5,16){\makebox(0,0){\color{grayink}{\scriptsize $0.75$}}}%
+\put(381,16){\makebox(0,0){\color{grayink}{\scriptsize $1$}}}%
+{\color{grayink}\linethickness{0.4pt}\Line(35,28)(35,144)}%
+{\color{grayink}\linethickness{0.4pt}\Line(35,28)(381,28)}%
+{\color{mist}\linethickness{0.9pt}\Line(208,28)(208,144)}%
+{\color{brick}\linethickness{1.35pt}\polyline(35,28)(37.703,30.682)(40.406,33.322)(43.109,35.919)(45.813,38.475)(48.516,40.988)(51.219,43.458)(53.922,45.887)(56.625,48.273)(59.328,50.618)(62.031,52.919)(64.734,55.179)(67.438,57.396)(70.141,59.572)(72.844,61.705)(75.547,63.795)(78.25,65.844)(80.953,67.85)(83.656,69.814)(86.359,71.736)(89.063,73.615)(91.766,75.453)(94.469,77.248)(97.172,79)(99.875,80.711)(102.578,82.379)(105.281,84.005)(107.984,85.589)(110.688,87.131)(113.391,88.63)(116.094,90.087)(118.797,91.502)(121.5,92.875)(124.203,94.205)(126.906,95.494)(129.609,96.74)(132.313,97.943)(135.016,99.105)(137.719,100.224)(140.422,101.301)(143.125,102.336)(145.828,103.328)(148.531,104.279)(151.234,105.187)(153.938,106.053)(156.641,106.876)(159.344,107.658)(162.047,108.397)(164.75,109.094)(167.453,109.748)(170.156,110.361)(172.859,110.931)(175.563,111.459)(178.266,111.945)(180.969,112.388)(183.672,112.789)(186.375,113.148)(189.078,113.465)(191.781,113.74)(194.484,113.972)(197.188,114.162)(199.891,114.31)(202.594,114.416)(205.297,114.479)(208,114.5)(210.703,114.479)(213.406,114.416)(216.109,114.31)(218.813,114.162)(221.516,113.972)(224.219,113.74)(226.922,113.465)(229.625,113.148)(232.328,112.789)(235.031,112.388)(237.734,111.945)(240.438,111.459)(243.141,110.931)(245.844,110.361)(248.547,109.748)(251.25,109.094)(253.953,108.397)(256.656,107.658)(259.359,106.876)(262.063,106.053)(264.766,105.187)(267.469,104.279)(270.172,103.328)(272.875,102.336)(275.578,101.301)(278.281,100.224)(280.984,99.105)(283.688,97.943)(286.391,96.74)(289.094,95.494)(291.797,94.205)(294.5,92.875)(297.203,91.502)(299.906,90.087)(302.609,88.63)(305.313,87.131)(308.016,85.589)(310.719,84.005)(313.422,82.379)(316.125,80.711)(318.828,79)(321.531,77.248)(324.234,75.453)(326.938,73.615)(329.641,71.736)(332.344,69.814)(335.047,67.85)(337.75,65.844)(340.453,63.795)(343.156,61.705)(345.859,59.572)(348.563,57.396)(351.266,55.179)(353.969,52.919)(356.672,50.618)(359.375,48.273)(362.078,45.887)(364.781,43.458)(367.484,40.988)(370.188,38.475)(372.891,35.919)(375.594,33.322)(378.297,30.682)(381,28)}%
+\put(208,114.5){\color{brick}\circle*{4}}%
+{\color{lake}\linethickness{1.35pt}\polyline(35,28)(37.703,30.027)(40.406,32.054)(43.109,34.081)(45.813,36.107)(48.516,38.131)(51.219,40.153)(53.922,42.175)(56.625,44.192)(59.328,46.204)(62.031,48.216)(64.734,50.224)(67.438,52.231)(70.141,54.218)(72.844,56.201)(75.547,58.182)(78.25,60.159)(80.953,62.134)(83.656,64.101)(86.359,66.066)(89.063,67.995)(91.766,69.889)(94.469,71.781)(97.172,73.671)(99.875,75.559)(102.578,77.439)(105.281,79.315)(107.984,81.185)(110.688,83.034)(113.391,84.88)(116.094,86.719)(118.797,88.551)(121.5,90.228)(124.203,91.855)(126.906,93.48)(129.609,95.102)(132.313,96.72)(135.016,98.332)(137.719,99.941)(140.422,101.536)(143.125,103.118)(145.828,104.696)(148.531,106.265)(151.234,107.826)(153.938,109.319)(156.641,110.81)(159.344,112.295)(162.047,113.771)(164.75,115.228)(167.453,116.673)(170.156,118.104)(172.859,118.93)(175.563,119.755)(178.266,120.579)(180.969,121.399)(183.672,122.215)(186.375,123.025)(189.078,123.832)(191.781,124.621)(194.484,125.401)(197.188,126.176)(199.891,126.943)(202.594,127.685)(205.297,128.377)(208,129.065)(210.703,129.746)(213.406,130.42)(216.109,131.07)(218.813,131.711)(221.516,132.289)(224.219,132.714)(226.922,133.136)(229.625,133.551)(232.328,133.958)(235.031,134.341)(237.734,134.715)(240.438,135.063)(243.141,135.353)(245.844,135.633)(248.547,135.89)(251.25,136.125)(253.953,134.548)(256.656,132.97)(259.359,131.391)(262.063,129.809)(264.766,128.222)(267.469,126.629)(270.172,125.033)(272.875,123.419)(275.578,121.796)(278.281,120.169)(280.984,118.533)(283.688,116.872)(286.391,115.161)(289.094,113.447)(291.797,111.726)(294.5,109.997)(297.203,108.244)(299.906,106.482)(302.609,104.657)(305.313,102.679)(308.016,100.698)(310.719,98.71)(313.422,96.715)(316.125,94.696)(318.828,92.667)(321.531,90.611)(324.234,88.499)(326.938,86.376)(329.641,84.23)(332.344,82.063)(335.047,79.284)(337.75,76.503)(340.453,73.716)(343.156,70.921)(345.859,68.108)(348.563,65.281)(351.266,62.441)(353.969,59.531)(356.672,56.61)(359.375,53.671)(362.078,50.707)(364.781,47.579)(367.484,44.394)(370.188,41.194)(372.891,37.967)(375.594,34.687)(378.297,31.363)(381,28)}%
+\put(208,129.065){\color{lake}\circle*{4}}%
+{\color{lake}\linethickness{1.45pt}\Line(86,158)(109,158)}%
+\put(116,158){\makebox(0,0)[l]{\color{black}{\footnotesize $4J(t)$}}}%
+{\color{brick}\linethickness{1.45pt}\Line(215,158)(239,158)}%
+\put(246,158){\makebox(0,0)[l]{\color{black}{\footnotesize $2t(1-t)$}}}%
+\put(397,27){\makebox(0,0){\color{black}$t$}}%
+\end{picture}
+\end{center}
+
+{\footnotesize\noindent\textbf{Figure 5.} Integrated quantiles for $b=3,p=3/8,n=4$. At $1/2$ the blue value is strictly above the threshold. The limit is evaluated using sixteen steps of the recursion in Appendix~\ref{app:quant}. Before interpolation the error in $4J_p$ is bounded by $4\cdot3^{-16}$.\par}
+\end{minipage}\par\medskip
+
+\medskip
+
+In fact all cases in Corollary~\ref{cor:edge} with $n>b$ pass~\eqref{eq:strict}, even those below the threshold. The event that a prefix count is large is common to all rows. Controlling each separate tail on this event loses the requirement that its next digit be independent of its own preceding bits.
+
+
+\section{Obstructions away from the grid}\label{sec:outside}
+The integer cap on a later count is useful even if the two-column construction cannot be repeated. Put $s=\sum_i p_i$, $\ell=\ceil{s}$, $\delta=\ell-s$. Assume $0<s\le b-1$ and $s$ nonintegral. Let
+\[
+         R=\ell-b\delta,\qquad c=(b-1)/b .
+\]
+Joint mixability requires $R>0$. The following bounds apply also for real $b\ge2$.
+\begin{proposition}\label{prop:interval}
+If the laws are jointly mixable, put $v=\ceil{R/c}-1$. Then
+\begin{align}
+       \sum_i p_i(1-p_i)&\ge(\ell-v)_+(1-\delta),\label{eq:cap}\\
+                       s&\le v+(n-v)\delta\qquad(v\le n).\label{eq:sumcap}
+\end{align}
+If $R\le c b^{1-a}$ for an integer $a\ge1$, then
+\begin{equation}\label{eq:runs}
+     \sum_i p_i\big(1-(1-p_i)^a\big) \le(\ell-1)\delta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first count $K$ is at most $\ell$ since $K<bs/(b-1)\le s+1$. The event $K=\ell$ has probability at least $1-\delta$. On it the sum of the normalized tails after the first bit is $R$. This is positive, and the second count $J$ satisfies $cJ<R$ by strict positivity of subsequent tails. Thus $J\le v$. Counting $10$ rows gives~\eqref{eq:cap}, and averaging $J$ gives~\eqref{eq:sumcap}. Under the last hypothesis all of the next $a$ columns vanish on $K=\ell$. Count rows that start with one and have another one in these columns. At most $\ell-1$ such rows occur off the event. Independence within each row gives~\eqref{eq:runs}.
+\end{proof}
+
+For instance with $n=4,b=3$ and common $p$ let $s=4p$. If $4/3<s\le14/9$, then $\ell=2$ and $0<R=3s-4\le2/3$. By~\eqref{eq:runs} at $a=1$ we get $s^2/4\le2-s$. Hence the entire interval
+\[
+                        2\sqrt3-2<s\le14/9
+\]
+is excluded. It contains the opening example. The upper endpoint is included because the tails after a nonzero digit cannot vanish exactly.
+
+
+\section{Finite checks}\label{sec:checks}
+For base $b$ we tested all $2\le n\le2b+2$ and $s=a/(b+1)$ with $1\le a<(b+1)n$. The initial test uses just the possible counts $K,J$, their means and the interval of feasible overlaps for each pair. Appendix~\ref{app:tests} explains why the computation is exact. It does not assume that $bK+J$ is constant or that $K$ takes its two nearest integer values.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\multicolumn{2}{c}{Binary grid, $2\le b\le15$}\\
+\midrule
+Two-column feasibility problems & 38,080\\
+Feasible & 14,358\\
+Feasible with nonintegral $s$ & 11,509\\
+Passing the support test but infeasible & 741\\
+Disagreements with Theorem~\ref{thm:pair} & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all 169 successful nonintegral cases with $n\le8$, enumeration gave the four prescribed probabilities in each of 1,163 labelled rows. The calculation visited 183,926 labelled arrays. For simplexes we checked 52,060 orders and summed over 66,018 common permutations of the labels in 363 small pair constructions. All calculations use integers or rational numbers. These two checks are supplementary. Theorem~\ref{thm:five} uses a separate exact calculation on 735 arrays and 13,199 rows. The 32 lists give 36,132 word identities, verified by integer sums over all label permutations in Appendix~\ref{app:lift}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does a similar classification hold when $(1+b+b^2)np$ is integral? Three-column intersections are constrained jointly. Pairwise overlap intervals no longer describe the row law.
+\item Does~\eqref{eq:five} hold for all alphabet sizes? When an orbit repeats without reaching zero, the independent blocks in Appendix~\ref{app:lift} may fail. A search for a counterexample could begin with six labels and a nonzero periodic orbit.
+\item For unequal biases on the two-column grid, which conditions suffice? Permuting all rows preserves the prescribed laws only when the biases coincide.
+\item Can the quantile test be sharpened by conditioning on the individual prefix? Separate tail bounds lose the fact that every row sees the same event.
+\item How large a second weight is possible in Theorem~\ref{thm:small}? The convex decomposition used in its proof requires that every normalized tail weight be at most $c$.
+\end{enumerate}
+
+
+\appendix
+\section{Proof of the two-column criterion}\label{app:pair}
+We may work with digit rows in any proposed coupling. For $b>2$ the first unequal digit dominates the sum of the later differences. At $b=2$ the ambiguity is restricted to dyadic endpoints, which have probability zero. Every normalized infinite tail is in $(0,1)$ almost surely.
+
+If $s$ is integral, independently choose a uniform $s$-subset of the $n$ positions in each column and place the ones there. Suppose henceforth that $s$ is nonintegral, and use~\eqref{eq:grid}. Let $K,J$ count the ones in the first two columns. By peeling off one and then two columns,
+\begin{equation}\label{eq:residual}
+   0<bs-(b-1)K<n,\qquad
+   0<b^2s-(b-1)(bK+J)<n.
+\end{equation}
+The means of $K,J$ are both $s$. In particular $K\ge\ell$ has positive probability, so $r+\delta=bs-(b-1)\ell>0$. Thus $r\ge0$. Reflecting the bits gives $n-b-r\ge0$.
+
+\subsection*{Necessity of the overlap bound}
+If $s\le b-1$, the first inequality in~\eqref{eq:residual} implies $K<s+1$, hence $K\le\ell$. Its mean implies $\Prob(K=\ell)\ge1-\delta$. On this event the second inequality gives
+\[
+                  J< r+\frac{s}{b-1}\le r+1,
+\]
+so $J\le r$. The number of rows beginning with $10$ is at least $\ell-r=d$ there. Its expectation over the whole space is $np(1-p)$. It follows that
+\[
+                np(1-p)\ge d(1-\delta).
+\]
+Since reflection preserves both sides, the same conclusion holds if $n-s\le b-1$.
+
+If both $s,n-s$ exceed $b-1$ and $b\ge3$, the bound is automatic. Indeed
+\[
+      \frac{s(n-s)}{n}>\frac{b-1}{2}
+               \ge \frac{b+1}{4}\ge d(1-\delta).
+\]
+When $b=2$, both $s$ and $n-s$ then belong to $\tfrac13\mathbb Z$ and exceed one, so both are at least $4/3$. The left side is at least $2/3=d(1-\delta)$. This finishes the necessity.
+
+
+\subsection*{Sufficiency and the placement of the ones}
+Suppose~\eqref{eq:binary} holds. Choose the two counts according to the table
+\begin{equation}\label{eq:counts}
+ \begin{array}{c|cc}
+        \text{probability}& K & J\\ \hline
+        1-\delta & \ell & r\\
+        \delta & \ell-1 & b+r .
+ \end{array}
+\end{equation}
+All four counts are between zero and $n$. The means are $s$ and $bK+J=(b+1)s$ identically.
+
+Let $M$ be the number of rows in which both columns have a one. Given the counts there are two useful exchangeable placements.
+\begin{enumerate}
+\item Choose the two sets of rows independently, uniformly among sets of the prescribed sizes. Then $\E[M\mid K,J]=KJ/n$. Since the covariance of the counts in~\eqref{eq:counts} is $-b\delta(1-\delta)$,
+\[
+                 M_{\rm ind}=\E M=\frac{s^2-b\delta(1-\delta)}{n}.
+\]
+\item Place the smaller set inside the larger and permute all rows uniformly. This gives $M=\min(K,J)$, hence
+\[
+           M_{\rm max}=(1-\delta)r+\delta(\ell-1)
+                        =s-d(1-\delta).
+\]
+Here $b+r\ge\ell$ since $d\le b$.
+\end{enumerate}
+
+Given the support bounds, the second inequality in~\eqref{eq:binary} says precisely that $M_{\rm max}\ge s^2/n$. The independent value is strictly less than $s^2/n$. Use the second placement with probability
+\[
+              \frac{s^2/n-M_{\rm ind}}{M_{\rm max}-M_{\rm ind}}
+\]
+and the first otherwise. Now every row has individual probabilities $s/n=p$ in both columns, and joint probability $(s^2/n)/n=p^2$. The pair in each row is independent.
+
+Take independent copies of this two-column array in successive blocks. The sum of the resulting digit series is
+\[
+       (b-1)\sum_{j\ge1} b^{-2j}(b+1)s=s.
+\]
+This completes the proof of Theorem~\ref{thm:pair}.\hfill$\square$
+
+
+\section{Proof for uniform simplexes}\label{app:simplex}
+\subsection*{A necessary condition}
+Fix a label. Put $s=n/m$ and let $P_j$ count all its occurrences in the first $j$ columns with integer weights $b^{j-1},\ldots,1$. Its expectation is $M_j=s(1+\cdots+b^{j-1})$. The weighted sum remaining in the normalized tails is
+\[
+                     s-(b-1)(P_j-M_j)>0.
+\]
+If $t_j>0$, the fractional part of $M_j$ is $t_j/m$. With positive probability $P_j\ge\ceil{M_j}$, so $s>(b-1)h_j/m$. This gives the necessary bound.
+
+\subsection*{A construction for arbitrary residues}
+Fix $n$ satisfying~\eqref{eq:enough}. Independently choose uniform subsets $A_j$ of $t_j$ labels, starting with $A_0$ empty. In column $j$ make the following three assignments. Permute each indicated multiset uniformly among its allotted positions, with all permutations independent of one another and of the sets.
+\begin{enumerate}
+\item In the first $b h_{j-1}$ rows place $b$ copies of every label absent from $A_{j-1}$. Omit this group when $t_{j-1}=0$.
+\item In the last $t_j$ rows place the labels of $A_j$ once each.
+\item Fill the middle rows with equal numbers of all labels.
+\end{enumerate}
+If $t_{j-1}>0$, then $b h_{j-1}+t_{j-1}=(b-1)h_{j-1}+m\le n$. The same bound holds when $t_{j-1}=0$ by the zero convention. Thus the first group is disjoint from the preceding column's last group. Also $n-bh_{j-1}\ge0$ has least nonnegative residue $t_j$ modulo $m$. Thus there is space for both groups in this column and the remainder is a multiple of $m$.
+
+Put $D_{ja}=\ind_{\{a\in A_j\}}-t_j/m$. The count of label $a$ is
+\[
+                  K_{ja}=n/m+D_{ja}-bD_{j-1,a}.
+\]
+The discrepancies telescope in the digit series. By symmetry each position is uniform on the labels. A given row uses each random set $A_j$ at most once and all its other random choices are independent. Its successive labels are therefore independent. This proves~\eqref{eq:enough}.
+
+
+\subsection*{Arithmetic consequences}
+Since $H\le m-1$, the order $b(m-1)+1$ and all larger orders satisfy~\eqref{eq:enough}. For fixed $n\bmod m$ the sequence in~\eqref{eq:residue} is fixed. The interval $(b-1)H<n<(b-1)H+m$ contains at most one member of the class. If $m\mid bn$, then $t_j=t_1$ for $j\ge1$. When $t_1>0$, $b h_1$ is divisible by $m$. Consequently $n-(b-1)h_1$ is also divisible by $m$. Once positive it is at least $m$, as desired. When $t_1=0$ use balanced columns.
+
+\subsection*{The pair grid}
+Suppose $m\mid(b+1)n$. We claim that mixability is equivalent to the scalar test on one coordinate. Only sufficiency needs proof. Assume $t=n\bmod m>0$ and use $s=n/m$ in~\eqref{eq:grid}. Assign $t$ labels the first count $\ell$ and the rest $\ell-1$. The second counts are respectively $r$ and $b+r$. Each column sums to $n$ and the weighted count for each label is $(b+1)s$.
+
+Independent uniform permutations of the columns give $m M_{\rm ind}$ agreements in expectation, with $M_{\rm ind}$ from Appendix~\ref{app:pair}. To maximize agreement, first match the smaller count of each label with that many copies of the same label in the other column. The remaining label sets are disjoint. This gives $m M_{\rm max}$ agreements. Interpolate to $m s^2/n=n/m$. Apply a uniform common permutation of the rows and an independent uniform common permutation of the label names. The ordered pair in any row is then uniform, since all equal pairs are equally likely, all unequal pairs are equally likely and the probability of equality is $1/m$. Repeat independent blocks.
+
+To simplify the scalar test write $h=m-t$. The endpoint conditions reduce to $n\ge bh$, since $(m-1)h\ge t$. The other inequality reads
+\[
+                        n(m-1)\ge (b+1)th .
+\]
+The support forces $n\ge m$, and $n=b$ fails for $t>0$ since then $h=1$ would be required and the last inequality would fail. Conversely, $m\mid n-bh$. If $n>bh$, then $n\ge bh+m$ suffices since $h\le m$ and $t\le m-1$. If $n=bh\ge\max(m,b+1)$, then $h\ge2$ and $(b+1)h/m$ is an integer greater than one. Thus $m\le(b+1)h/2\le(b+1)(h-1)$, which implies $b(m-1)\ge(b+1)t$. This proves~\eqref{eq:unif}.\hfill$\square$
+
+
+
+\section{The small alphabets}\label{app:lift}
+\subsection*{Reduction to the first order of each residue}
+Every vertex belongs to the support. The target sum in each coordinate is $n/m$, so $n\ge m$ is necessary. If $n\le b$ and $b\ge3$, Theorem~\ref{thm:small} applied to one coordinate forces $m\mid n$. When $n\le b=2$ this follows already from $n\ge m\ge2$. The remaining necessary condition is the prefix bound of Theorem~\ref{thm:uniform}.
+
+Fix a nonzero residue $t=n\bmod m$. We can add $m$ rows using independent balanced columns. It suffices to construct the first admissible order. When $m\mid bn$ we use Theorem~\ref{thm:uniform} directly. If $m\mid (b+1)n$, put $h=m-t$. We have $n\equiv bh\pmod m$, and $n>(b-1)h$. Since $h<m$, this implies $n\ge bh$ and \eqref{eq:unif} applies. This covers $m=2$ altogether.
+
+\subsection*{Periodic counts}
+Suppose the residues return to zero after $L$ steps. Write $u=t_{j-1}$ and $v=t_j$ at column $j$. Number labels $0,\ldots,m-1$ in this appendix. For each column choose the first $v$ labels as the set of increased prefix counts. The required column counts and their increments are
+\begin{align}
+ c_{ja}&=\frac{n+bu-v}{m}+\ind_{\{a<v\}}-b\ind_{\{a<u\}},\label{eq:base-array}\\
+ e_{ja}&=H+u-m\ind_{\{a<u\}}.\label{eq:add-array}
+\end{align}
+For an integer $k\ge0$, set $B=b+km$ and $N=n+kmH$. The residues and $H$ are unchanged. The counts in \eqref{eq:base-array} for $(B,N)$ are exactly $c_{ja}+k e_{ja}$. Indeed the first term increases by $k(H+u)$ and the last decreases by $km\ind_{\{a<u\}}$. With $D_{ja}=\ind_{\{a<t_j\}}-t_j/m$,
+\[
+ c_{ja}+ke_{ja}=\frac Nm+D_{ja}-B D_{j-1,a},
+ \qquad D_{0a}=D_{La}=0.
+\]
+Consequently every array with these counts has the same weighted total in every coordinate. Multiplication by $(B-1)B^{-j}$ and summation give $(1-B^{-L})N/m$ in one block. This remains true after any common permutation of the labels.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(422,128)
+\cpt{63}{119}{\footnotesize $b=3,\ n=8$}
+\cpt{25}{99}{\scriptsize $0$}
+\cpt{44}{99}{\scriptsize $1$}
+\cpt{63}{99}{\scriptsize $2$}
+\cpt{82}{99}{\scriptsize $3$}
+\cpt{101}{99}{\scriptsize $4$}
+\cpt{7}{80}{\scriptsize $1$}
+\put(16,72){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{24.5}{80.5}{{\color{black}\footnotesize $2$}}%
+\put(35,72){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{43.5}{80.5}{{\color{black}\footnotesize $2$}}%
+\put(54,72){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{62.5}{80.5}{{\color{black}\footnotesize $2$}}%
+\put(73,72){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{81.5}{80.5}{{\color{black}\footnotesize $1$}}%
+\put(92,72){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{100.5}{80.5}{{\color{black}\footnotesize $1$}}%
+\cpt{7}{61}{\scriptsize $2$}
+\put(16,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{24.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(35,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{43.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(54,53){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{62.5}{61.5}{{\color{black}\footnotesize $0$}}%
+\put(73,53){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{81.5}{61.5}{{\color{white}\footnotesize $3$}}%
+\put(92,53){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{100.5}{61.5}{{\color{white}\footnotesize $3$}}%
+\cpt{7}{42}{\scriptsize $3$}
+\put(16,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{24.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(35,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{43.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(54,34){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{62.5}{42.5}{{\color{white}\footnotesize $3$}}%
+\put(73,34){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{81.5}{42.5}{{\color{white}\footnotesize $3$}}%
+\put(92,34){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{100.5}{42.5}{{\color{black}\footnotesize $2$}}%
+\cpt{7}{23}{\scriptsize $4$}
+\put(16,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{24.5}{23.5}{{\color{black}\footnotesize $1$}}%
+\put(35,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{43.5}{23.5}{{\color{black}\footnotesize $1$}}%
+\put(54,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{62.5}{23.5}{{\color{black}\footnotesize $1$}}%
+\put(73,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{81.5}{23.5}{{\color{black}\footnotesize $1$}}%
+\put(92,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{100.5}{23.5}{{\color{white}\footnotesize $4$}}%
+\cpt{212}{119}{\footnotesize 15 added rows}
+\cpt{174}{99}{\scriptsize $0$}
+\cpt{193}{99}{\scriptsize $1$}
+\cpt{212}{99}{\scriptsize $2$}
+\cpt{231}{99}{\scriptsize $3$}
+\cpt{250}{99}{\scriptsize $4$}
+\cpt{156}{80}{\scriptsize $1$}
+\put(165,72){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{173.5}{80.5}{{\color{white}\footnotesize $3$}}%
+\put(184,72){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{192.5}{80.5}{{\color{white}\footnotesize $3$}}%
+\put(203,72){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{211.5}{80.5}{{\color{white}\footnotesize $3$}}%
+\put(222,72){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{230.5}{80.5}{{\color{white}\footnotesize $3$}}%
+\put(241,72){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{249.5}{80.5}{{\color{white}\footnotesize $3$}}%
+\cpt{156}{61}{\scriptsize $2$}
+\put(165,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{173.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(184,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{192.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(203,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{211.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(222,53){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{230.5}{61.5}{{\color{white}\footnotesize $6$}}%
+\put(241,53){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{249.5}{61.5}{{\color{white}\footnotesize $6$}}%
+\cpt{156}{42}{\scriptsize $3$}
+\put(165,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{173.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(184,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{192.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(203,34){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{211.5}{42.5}{{\color{white}\footnotesize $5$}}%
+\put(222,34){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{230.5}{42.5}{{\color{white}\footnotesize $5$}}%
+\put(241,34){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{249.5}{42.5}{{\color{white}\footnotesize $5$}}%
+\cpt{156}{23}{\scriptsize $4$}
+\put(165,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{173.5}{23.5}{{\color{black}\footnotesize $2$}}%
+\put(184,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{192.5}{23.5}{{\color{black}\footnotesize $2$}}%
+\put(203,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{211.5}{23.5}{{\color{black}\footnotesize $2$}}%
+\put(222,15){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{230.5}{23.5}{{\color{black}\footnotesize $2$}}%
+\put(241,15){\color{brick}\rule{17.5pt}{17.5pt}}%
+\cpt{249.5}{23.5}{{\color{white}\footnotesize $7$}}%
+\cpt{361}{119}{\footnotesize $b=8,\ n=23$}
+\cpt{323}{99}{\scriptsize $0$}
+\cpt{342}{99}{\scriptsize $1$}
+\cpt{361}{99}{\scriptsize $2$}
+\cpt{380}{99}{\scriptsize $3$}
+\cpt{399}{99}{\scriptsize $4$}
+\cpt{305}{80}{\scriptsize $1$}
+\put(314,72){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{322.5}{80.5}{{\color{white}\footnotesize $5$}}%
+\put(333,72){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{341.5}{80.5}{{\color{white}\footnotesize $5$}}%
+\put(352,72){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{360.5}{80.5}{{\color{white}\footnotesize $5$}}%
+\put(371,72){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{379.5}{80.5}{{\color{white}\footnotesize $4$}}%
+\put(390,72){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{398.5}{80.5}{{\color{white}\footnotesize $4$}}%
+\cpt{305}{61}{\scriptsize $2$}
+\put(314,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{322.5}{61.5}{{\color{black}\footnotesize $2$}}%
+\put(333,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{341.5}{61.5}{{\color{black}\footnotesize $2$}}%
+\put(352,53){\color{sky}\rule{17.5pt}{17.5pt}}%
+\cpt{360.5}{61.5}{{\color{black}\footnotesize $1$}}%
+\put(371,53){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{379.5}{61.5}{{\color{white}\footnotesize $9$}}%
+\put(390,53){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{398.5}{61.5}{{\color{white}\footnotesize $9$}}%
+\cpt{305}{42}{\scriptsize $3$}
+\put(314,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{322.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(333,34){\color{white}\rule{17.5pt}{17.5pt}}%
+\cpt{341.5}{42.5}{{\color{black}\footnotesize $0$}}%
+\put(352,34){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{360.5}{42.5}{{\color{white}\footnotesize $8$}}%
+\put(371,34){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{379.5}{42.5}{{\color{white}\footnotesize $8$}}%
+\put(390,34){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{398.5}{42.5}{{\color{white}\footnotesize $7$}}%
+\cpt{305}{23}{\scriptsize $4$}
+\put(314,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{322.5}{23.5}{{\color{white}\footnotesize $3$}}%
+\put(333,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{341.5}{23.5}{{\color{white}\footnotesize $3$}}%
+\put(352,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{360.5}{23.5}{{\color{white}\footnotesize $3$}}%
+\put(371,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{379.5}{23.5}{{\color{white}\footnotesize $3$}}%
+\put(390,15){\color{lake}\rule{17.5pt}{17.5pt}}%
+\cpt{398.5}{23.5}{{\color{white}\footnotesize $11$}}%
+\cpt{133}{52}{$+$}\cpt{282}{52}{$=$}
+\end{picture}
+\par\smallskip\raggedright\footnotesize\textbf{Figure 6.} Each horizontal line lists the five label counts in one column, in order from label zero to label four. Adding the middle array of counts to the first increases the base by five. The residue sequence $3,2,4,0$ is unchanged. In the second column the third label is absent in the original block and occurs once in the larger one.
+\end{minipage}\par\medskip
+\subsection*{Two finite distributions suffice}
+For each of $c$ and $e$ we give a distribution of arrays with the specified counts. We require that a uniform row after a uniform permutation of the labels be uniform on all $m^L$ words. To obtain the coupling for $(B,N)$ take one array of the first kind and $k$ of the second kind. Stack them, then apply a single uniform permutation of the $m$ labels and an independent uniform permutation of the $N$ rows. Each row is a mixture of uniform words and so is uniform. Independent repetition of the block proves the assertion for all $k$.
+
+{\em Why a finite search works.} A simultaneous permutation of the labels preserves the pattern of equalities among positions of a word. On each pattern it acts transitively. If a pattern has $r$ classes, its probability in a uniform word is
+\[
+                   \frac{m(m-1)\cdots(m-r+1)}{m^L}.
+\]
+We sampled independent permutations of the given column multisets, counted the rows of each pattern, then sought a convex combination matching these probabilities. We selected a basis in floating point and used integer determinants to obtain weights. The check below is independent of the search.
+
+\subsection*{The list of cases}
+The rows of the following table exhaust the coprime bases left after the two divisibility tests. Within a row, read the entries in corresponding order. Each listed $n$ is the least integer of residue $t$ strictly above $(b-1)H$, and satisfies $n\ge m$ and $n>b$. As the base increases by $km$, this least integer increases by $kmH$. For $m=5$, $b=2$, $t=4$ the least integer above the prefix bound is four. This is too small. The next order, nine, satisfies~\eqref{eq:enough}, so for this progression the table starts at base seven.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m$ & Initial $b$ & $t$ & $H$ & $n$ & $L$\\
+\midrule
+3&4&1, 2&2, 2&7, 8&3\\
+4&5&1, 3&3, 3&13, 15&4\\
+5&2&1, 2, 3&4, 4, 4&6, 7, 8&4\\
+5&7&4&3&19&4\\
+5&3&1, 2, 3, 4&4, 4, 3, 4&11, 12, 8, 9&4\\
+5&6&1, 2, 3, 4&4, 4, 4, 4&21, 22, 23, 24&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \texttt{arrays.txt} contains two lists for each of these sixteen cases. After a header giving $m,b,t$ and the choice $0$ for $c$ or $1$ for $e$, each line gives a positive integer weight $a_U$ followed by the rows of an array $U$. Let $R$ be its number of rows, either $n$ or $mH$, and let $S$ be the sum of the weights in its list. In addition to checking every column count, the file \texttt{lift.py} verifies for every word $w$ that
+\[
+ m^L\sum_U a_U\sum_{\pi\in\mathfrak S_m}
+                 \#\{i:\pi(U_i)=w\}=m!\, R S .
+\]
+This identity is precisely the required uniformity after normalization. The verification uses only integers and includes all permutations, so it does not rely on the pattern search or on the choice of a solver.
+
+
+\subsection*{Completing the classification}
+The only untreated case for $m\le5$ is $m=4$, $b\equiv2\pmod4$ and odd $n$. In the class $n\equiv3$ the sequence starts $3,1,1,\ldots$, so $H=3$ and the least order strictly above $3(b-1)$ is $3b+1$. This satisfies \eqref{eq:enough}. In the class $n\equiv1$ the sequence starts $1,3,3,\ldots$ and the least order above $3(b-1)$ is $3b-1$. Apply Proposition~\ref{prop:reserve}, proved next. This finishes Theorem~\ref{thm:five}.\hfill$\square$
+
+\section{Keeping a future label independent of a pair}\label{app:reserve}
+\subsection*{The exceptional pairs}
+Suppose $m\ge4$ divides $b+2$ and put $n=b(m-1)-1$. This has residue one, so $H=m-1$. Since $n-(b-1)H=m-2$, dropping $n$ by $m$ violates the necessary bound. Adding multiples of $m$ is permitted by balanced columns.
+
+Use the construction of Appendix~\ref{app:simplex} except at a pair beginning when $t_j=1$. The following residues are $m-1$ and $3$, so these pairs do not overlap. In a column outside such a pair we use the ordinary assignments. For $t_j\ge2$ the disjointness inequality $bh_j+t_j\le n$ holds, since
+\[
+                        n-bh_j-t_j=(b-1)t_j-b-1 .
+\]
+This is nonnegative for $b\ge3$. If $b=2$, then $m=4$ and the only such residue encountered is three.
+
+At the start of a pair, $b\equiv-2\pmod m$ implies $2t_{j-1}\equiv0\pmod m$. Let $P$ denote the number of rows assigned labels from the preceding choice. Thus $P=0$ or $P=bm/2$. The positive case requires even $m\ge6$, since for $m=4$ the orbit from zero is $1,3,3,\ldots$. The first $P$ positions then avoid all the preceding positions assigned the fresh set. In any one of these $P$ rows the incoming label is uniform and independent of the row's previous history.
+
+Choose a uniform ordered pair of distinct labels $(A,B)$ independently of all earlier choices. The new sets for the two columns are $\{A\}$ and the complement of $\{B\}$. Put $q=(n-P-1)/m$. The first column uses the incoming $P$ labels as usual. On its other positions we need $q$ copies of each label and an extra $A$. The second column needs zero copies of $A$, $b-1$ of $B$ and $b$ of every other label. These are precisely the counts $n/m+D_{ja}-bD_{j-1,a}$ and their counterparts at $j+1$, so telescoping will hold.
+
+\subsection*{The rows reserved for the next column}
+These positions will get $B$ in the next column. We need a uniform pair there even conditionally on $B$. Give them the following expected counts in the second column,
+\[
+                0\quad(A),\qquad b/m\quad(B),\qquad
+                \frac{b(m-1)}{m(m-2)}\quad\text{(each other label)}.
+\]
+Round each count up or down while preserving the sum $b$ and all means. This is possible by the fractional-coordinate splitting used in Appendix~\ref{app:small}. The rounded counts fit in the available multiset. Permute uniformly on the $b$ positions. Given $B$, averaging over $A$ makes the second entry uniform at each of these positions.
+
+For $P>0$, the first entries are incoming, independent of the new choices. Assign the other $P-b$ incoming positions a uniform sample without replacement from the remaining second entries. Their second labels are uniform by symmetry and independent of their first labels and past. For $P=0$, give the first $b$ positions first entries by independently rounding $b/m$ on every label with total $b$, followed by a uniform permutation. There is space since $q=b-(b+2)/m\ge b/m$. Thus in both cases the first $b$ pairs are uniform conditionally on $B$ and independent of the respective row histories. This is a statement about each row separately.
+
+\subsection*{The remaining positions}
+There are $J=n-\max(P,b)$ positions left. Given $A,B$, their remaining counts $f_a,g_a$ in the two columns are independent between columns. We have $g_A=0$ and
+\[
+             \E[f_a\mid A,B]=R=(J-1)/m\quad(a\ne A).
+\]
+All remaining counts are at most $b$. Independent uniform placements have expected agreement $R$, since $\sum g_a=J$. The maximum possible agreement has expectation at least
+\[
+              \E\sum_a\min(f_a,g_a)
+                   \ \ge\ \frac1b\E\sum_a f_a g_a
+                   \ =\ \frac{RJ}{b}\ \ge\ \frac Jm .
+\]
+Indeed $J-1\ge b$. For $P=0$ this says $b(m-3)\ge2$. For $P=bm/2$ it says $b(m/2-2)\ge2$. Interpolate between independent placement and maximum agreement to attain $J/m$. Permute the remaining positions together uniformly and make all choices equivariant under relabelling, for instance by uniform tie breaking. The equality probability of $1/m$ then gives a uniform ordered pair in each remaining row. These positions used no incoming labels.
+
+Only the first $b$ rows will use $B$ again. Their pair is independent of $B$ even with the row's preceding history. At the next column these positions receive $B$ and avoid the new set of size three. All other old choices are exhausted. This restores the independence required for ordinary columns and for the next exceptional pair. Iteration and telescoping prove Proposition~\ref{prop:reserve}.\hfill$\square$
+
+\subsection*{The example with eleven rows}
+Take $b=3$, $m=5$ and $n=11$. The first three positions in the first column get distinct labels uniformly. In the second column use $B$ and two of the three labels outside $\{A,B\}$ with probability $3/5$, choosing the two uniformly. Otherwise use all three outside labels. For the eight remaining positions choose a single placement rule as in the proof.
+
+The expected agreement counts under these placements are $7/5$ and $134/25$. For the latter, each of the three outside labels gives $7/5$ since its second count is at least its first. At $B$ the remaining counts are independent copies of $2$ minus a Bernoulli$(3/5)$ variable. Their minimum has mean $1+(2/5)^2$. Thus choosing maximal placement with probability
+\[
+                   \frac{8/5-7/5}{134/25-7/5}=\frac5{99}
+\]
+gives the required count in expectation. Figure~4 illustrates the ordinary construction for the next order sixteen in the same residue class.
+
+\section{An event bound for the tail}\label{app:small}
+Set $c=(b-1)/b$, with $b\ge3$ real. Consider a row with leading digit $B$ and normalized tail $Y$, so its value is $cB+Y/b$.
+
+\begin{lemma}\label{lem:cut}
+Suppose $Y$ is a weighted average of independent Bernoulli$(p)$ bits, all independent of $B$, with largest coefficient at most $c$. For every event $A$ of probability $1/b<t<1-1/b$,
+\begin{equation}\label{eq:cut}
+               pt-\E[Y\ind_A]\le c t(1-t).
+\end{equation}
+Equality implies $A$ is independent of $B$.
+\end{lemma}
+
+\begin{proof}
+First let $Y=cZ+W/b$ for two distinct bits of the tail. Put $q=1-p$. If $q<t$, replace $Z,W,A,p,t$ by $1-Z,1-W,A^c,q,1-t$. The two sides of~\eqref{eq:cut} are unchanged. We may assume $q\ge t$.
+
+Write $u=\Prob(A,Z=1)$. Since $\E[W\ind_{\{Z=0\}}]=pq$, we have
+\[
+ b\E[Y\ind_A]\ge(b-1)u+pq-(q-t+u)=t-q^2+(b-2)u .
+\]
+The excess of the left side of~\eqref{eq:cut} over the right, multiplied by $b$, is therefore at most
+\[
+                  (q-t)(q-(b-1)t)-(b-2)u .
+\]
+When $q<(b-1)t$ this is nonpositive, with equality possible only when $q=t$ and $u=0$. When $q\ge(b-1)t$, we have $p<1/b$ and $t<1/(b-1)$. Thus $p<c(1-t)$, so~\eqref{eq:cut} is strict even on discarding the expectation.
+
+For finitely many weights, split two coordinates strictly between zero and $c$ in opposite directions, moving to the two endpoints of the feasible segment. The original weights are a convex combination of the results. Iteration leaves only permutations of $(c,1/b,0,\ldots)$. For infinitely many weights replace the mass beyond a cutoff by that same mass on one digit of the omitted tail. Eventually this mass is below $c$, and the sums converge uniformly.
+
+The strict bounds when $q\ne t$ are uniform in the chosen bits. When $q=t$, the deficit in~\eqref{eq:cut} is at least $(b-2)u/b$ for each two-bit choice. If the limiting deficit is zero, select choices with $u\to0$. The events $\{Z=0\}$ then differ from $A$ on sets of probability $2u\to0$. Each is independent of $B$, so $A$ is as well.
+\end{proof}
+
+
+\subsection*{Proof of Theorem~\ref{thm:small}}
+We can work with digit rows for the general weights as well. Given any coupling of the weighted sums, sample the digit sequences conditionally on their row sums using the original product laws. These conditional distributions exist on the compact metrizable sequence space. This retains the required marginals and the constant sum.
+
+With $s=\sum_i p_i$, the endpoints of the row supports force $1\le s\le n-1$. Let $K$ count the leading ones. Each normalized tail $Y_i$ lies strictly between zero and one almost surely. Thus
+\begin{equation}\label{eq:K}
+             0<\sum_iY_i=s-(b-1)(K-s)<n .
+\end{equation}
+There are at most two possible integer values of $K$, since $n\le b<2(b-1)$. If $s=k+t$ with $k$ integral and $0<t<1$, then $K=k+1$ on an event $A$ of probability $t$, and $K=k$ elsewhere. Substitution in~\eqref{eq:K} gives
+\[
+             \frac{b-1-k}{b}<t<\frac{n-k}{b}.
+\]
+Here $1\le k\le n-2$, so $1/b<t<1-1/b$. Summing Lemma~\ref{lem:cut} yields
+\[
+ (b-1)t(1-t)=st-\E\left[\ind_A\sum_iY_i\right]\le nc\,t(1-t).
+\]
+This requires $n=b$ and equality in every row. By the lemma, $A$ is then independent of each leading bit. Summing the centered expectations gives $\E[(K-s)\ind_A]=0$, contradicting $t(1-t)>0$.
+
+Conversely, a vector in the unit cube with integer coordinate sum $s$ is a convex combination of zero-one vectors of that sum. Split two fractional entries in opposite directions at each step, preserving the sum. One fractional entry cannot remain alone. Sample independently from this decomposition in every column. The common weights give the constant sum $s$.\hfill$\square$
+
+\subsection*{The categorical assignment in Corollary~\ref{cor:cat}}
+The matrix $(p_{ia})$ has integral row and column sums. Form its bipartite graph of fractional entries. Every nonisolated vertex has degree at least two, so a nonempty graph contains a cycle. Perturb the entries alternately around the cycle to the two endpoints of the feasible segment. This preserves all margins and expresses the original matrix as a convex combination of matrices with fewer fractional entries. Iterating gives the required distribution on integral assignments.\hfill$\square$
+
+
+\section{Prefix events and integrated quantiles}\label{app:quant}
+\subsection*{Strictness in Proposition~\ref{prop:quant}}
+Let $P$ be the sum of the base-$b$ words formed by the first $j$ columns and $M=\E P$. Denote the normalized tails by $X'_i$. With $\alpha=M-\floor M>0$ and $A=\{P>M\}$, set $t=\Prob(A)$. Then $0<t<1$ and
+\[
+          (b-1)(P-M)=s-\sum_i X'_i .
+\]
+By the integer spacing on either side of the mean,
+\[
+ \max\{t(1-\alpha),(1-t)\alpha\}
+ \le \E[(P-M)\ind_A]
+ <\frac{\sum_i J_{p_i}(t)}{b-1}.
+\]
+For the last inequality note that each tail is nonatomic. A word of length $k$ has probability at most $\max(p_i,1-p_i)^k$, and at most two sequences code any point. For a cutoff $a_i$ with $\Prob(X'_i\le a_i)=t$, compare $\ind_A$ with $\ind_{\{X'_i\le a_i\}}$ after multiplying the difference by $X'_i-a_i$. The expectation is nonnegative and vanishes only when the two events agree almost surely. Equality in every row would make $A$ independent of each row's prefix and force $\E[(P-M)\ind_A]=0$.
+
+Each $J_p$ is concave and vanishes at the endpoints. Thus $J_p(t)/t$ decreases and $J_p(t)/(1-t)$ increases, in the weak sense. Use the first ratio when $t\ge\alpha$ and the second when $t\le\alpha$ to obtain~\eqref{eq:strict}.
+
+\subsection*{The best quadratic bound}
+Write $q=1-p$ and $c=(b-1)/b$. The split at the first digit gives
+\[
+      J_p(t)=cpt+\frac{q}{b}J_p(t/q)\quad(0\le t\le q),
+       \qquad J_p(t)=J_q(1-t).
+\]
+Put $C=\max(p,q,c)$ and $H(t)=Ct(1-t)$. On the first branch
+\[
+       H(t)-cpt-(q/b)H(t/q)
+       =t\big[c(C-p)-Ct(1-1/(bq))\big].
+\]
+The bracket is affine with endpoint values $c(C-p)$ and $p(C-c)$. Both are nonnegative. Reflect on the other branch. Iteration bounds $J_p$ by $H$ since the multiplier on the remaining term is at most $1/b$ at each step. The ratio $J_p(t)/(t(1-t))$ tends to $p,q$ at the two ends, by the support endpoints, and equals $c$ at $t=q$. This proves sharpness.
+
+
+\subsection*{A family passing every strict prefix test}
+In Corollary~\ref{cor:edge} the fractional parts $\alpha_j$ alternate between $1-\delta$ and zero since $b\equiv-1\pmod{b+1}$. When $n>b$ we have $p=b\delta/n<\delta$, so $t=1-\delta<q$. The first branch of the recursion gives $J_p(t)>cpt$, by strict positivity of the gap at interior points. Hence
+\[
+                 nJ_p(t)>ncpt=(b-1)t(1-t).
+\]
+This proves the separation claimed in Section~\ref{sec:prefix}.\hfill$\square$
+
+\section{Reproducing the finite calculations}\label{app:tests}
+The accompanying programs require only standard Python. Keep \texttt{arrays.txt} beside \texttt{lift.py}. Run with assertions enabled. The corresponding JSON files record totals and parameter ranges.
+
+\subsection*{A feasibility calculation from count pairs}
+For $s=a/(b+1)$ take all $(k,j)\in\{0,\ldots,n\}^2$ satisfying
+\[
+                       0<b^2s-(b-1)(bk+j)<n .
+\]
+For these counts the intersection of the sets of ones ranges from $(k+j-n)_+$ to $\min(k,j)$. Choose probabilities on count pairs with both means $s$. Minimize the expected lower endpoint and maximize the expected upper endpoint over those probabilities. The possible mean overlaps form the whole intervening interval by convexity. A uniform permutation of rows then realizes the required row distribution exactly when this interval contains $s^2/n$.
+
+The two optimizations have three equality constraints including normalization. A feasible vertex uses at most three count pairs, since linear dependence would allow a signed perturbation of the positive probabilities in both directions. The program tests points, segments and triangles by integer cross multiplication. The feasible count of Section~\ref{sec:checks} includes integral sums. The 741 support misses are nonintegral cases satisfying $0\le r\le n-b$ but failing feasibility. The labelled check enumerates the two subsets explicitly for each of the two possible count pairs in~\eqref{eq:counts}. The two placement probabilities of each labelled array are added before checking each row.
+
+\subsection*{Simplexes}
+The second program uses $2\le b\le20$, $2\le m\le21$ and $2\le n\le bm+m$. It follows each residue orbit to repetition. It checks group sizes, disjointness and telescoping in~\eqref{eq:enough}. For successful pair cases with $m\le6$, $n\le50$ and nonintegral $n/m$, it computes the row probability table under each common label permutation, then checks every entry of their average against $1/m^2$.
+
+
+\subsection*{The small-alphabet calculation}
+Use \texttt{lift.py} for the exact check of the arrays in the proof. The script \texttt{coverage.py} checks the division into cases for all nonzero residues with $2\le m\le5$ and $2\le b\le1600$. Finally, \texttt{reserve.py} checks the inequalities in Appendix~\ref{app:reserve} for 6,515 pairs $(b,m)$ through base 1200. It also enumerates the 800 choices of $A,B$ and the first two three-element sets in the eleven-row example, with their correct weights. These last two scripts supply additional tests.
+
+\clearpage
+\section*{Acknowledgements and funding}
+\ACKNOWLEDGMENTS\FUNDING
+
+\section*{Declaration of competing interests}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI use}
+The author directed the Math Brain research project~\cite{brain}. The definitions, the prefix obstruction and the earlier classification for uniform alphabets dividing $b+1$ come from~\cite{digits}. OpenAI Codex developed the extensions presented here, drafted the manuscript, drew the figures and wrote and ran the finite checks. The small-alphabet theorem includes an exact computer-assisted calculation. The proofs have not been verified in a proof assistant. This manuscript has not been peer reviewed. The author is responsible for its claims and any remaining errors.
+
+\begin{thebibliography}{99}
+\bibitem{PW} G.~Puccetti and R.~Wang,
+\emph{Detecting complete and joint mixability},
+J. Comput. Appl. Math. \textbf{280} (2015), 174--187.
+\href{https://doi.org/10.1016/j.cam.2014.11.050}{doi:10.1016/j.cam.2014.11.050}.
+\bibitem{digits} Y.~Shmalo,
+\emph{Complete mixability of random digit series},
+preprint (2026).
+\href{https://github.com/yspennstate/complete-mixability-random-digit-series/blob/main/paper/paper.pdf}{Paper and source repository}.
+\bibitem{brain} Y. Shmalo, \emph{Math Brain, shared, auditable memory for multi-agent mathematical research}, preprint (2026). \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\bibitem{WW} B.~Wang and R.~Wang,
+\emph{Joint mixability}, Math. Oper. Res. \textbf{41} (2016), 808--826.
+\href{https://doi.org/10.1287/moor.2015.0755}{doi:10.1287/moor.2015.0755}.
+\bibitem{survey} R.~Wang,
+\emph{Current open questions in complete mixability},
+Probab. Surv. \textbf{12} (2015), 1--20. \href{https://doi.org/10.1214/14-PS250}{doi:10.1214/14-PS250}.
+\end{thebibliography}
+
+\section*{Notation}
+\begin{tabular}{@{}p{.19\linewidth}p{.58\linewidth}p{.15\linewidth}@{}}
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+$X_{b,p},s$ & Bernoulli series and sum of row means & \eqref{eq:law}\\[4pt]
+$\ell,\delta,d,r$ & Upper count and parameters of the two-column grid & \eqref{eq:grid}\\[4pt]
+$K,J,M$ & First and second counts and their overlap & Appendix~\ref{app:pair}\\[4pt]
+$m,t_j,h_j,H$ & Alphabet size, residues and maximum deficit & \eqref{eq:residue}\\[4pt]
+$A_j,D_{ja}$ & Chosen labels and count error in coordinate $a$ & Appendix~\ref{app:simplex}\\[4pt]
+$c,Y_i$ & Leading weight and normalized remainder in row $i$ & \eqref{eq:K}\\[4pt]
+$Q_p,J_p$ & Quantile and integrated gap & Section~\ref{sec:prefix}\\[4pt]
+$P,M,\alpha_j$ & Prefix count, expected count and fractional part & Appendix~\ref{app:quant}\\
+\bottomrule
+\end{tabular}
+\end{document}

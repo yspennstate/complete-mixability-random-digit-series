@@ -1,0 +1,11 @@
+{
+  "largest_base": 1600,
+  "residues": 15990,
+  "by_proof": {
+    "arrays": 5699,
+    "general bound": 401,
+    "one residue": 4746,
+    "reserved rows": 400,
+    "two columns": 4744
+  }
+}

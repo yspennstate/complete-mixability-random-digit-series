@@ -1,0 +1,13 @@
+{
+  "orders": 52060,
+  "disjoint_orders": 19878,
+  "checked_transitions": 66379,
+  "first_grid": 11278,
+  "pair_grid": 11676,
+  "earlier_special_case": 5081,
+  "nonzero_new_pair_residues": 1554,
+  "pair_tables": 363,
+  "simultaneous_label_permutations": 66018,
+  "border_residues": 3367,
+  "unclassified_by_these_tests": 2787
+}

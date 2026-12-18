@@ -16,6 +16,12 @@ The construction propagates a rounding error from one column of digits to the ne
 
 With varying digit probabilities, two atomless laws can have full support on the unit interval, the same mean and likelihood ratios arbitrarily close to one. One admits a constant-sum coupling for every order from three onward. The other admits none.
 
+## Companion preprint
+
+[Constant sums of random digit series with prescribed row laws](companion/paper.pdf) classifies all orders for uniform alphabets of two through five affinely independent points in every integer base. It also gives exact tests for two families with larger alphabets and for a grid of biased binary laws.
+
+[Proof arrays, verification programs and recorded results](companion/README.md)
+
 ## Checks
 
 Both programs use the Python standard library. Run them from the repository root with Python 3.10 or later.

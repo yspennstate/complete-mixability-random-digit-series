@@ -1,0 +1,12 @@
+{
+  "pairs": 6515,
+  "incoming": 1578,
+  "example": {
+    "cases": 800,
+    "conditional_words": 125,
+    "independent": "7/5",
+    "maximal": "134/25",
+    "target": "8/5",
+    "probability": "5/99"
+  }
+}
