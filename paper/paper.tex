@@ -1,0 +1,508 @@
+\documentclass[11pt]{amsart}
+
+\newcommand{\AUTHORNAME}{Yitzchak Shmalo}
+\newcommand{\AFFILIATION}{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\newcommand{\AUTHOREMAIL}{yitzchak.shmalo@gmail.com}
+\newcommand{\FUNDING}{The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).}
+\newcommand{\ACKNOWLEDGMENTS}{}
+
+\usepackage{booktabs,pict2e}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.02in,bottom=1.04in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Complete mixability of random digit series},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{Section}{Sections}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\e}{\mathrm{e}}
+
+\begin{document}
+
+\title[Complete mixability of random digit series]{Complete mixability of random digit series}
+
+\author{\AUTHORNAME}
+\address{\AFFILIATION}
+\email{\AUTHOREMAIL}
+
+\subjclass[2020]{Primary 60E05, Secondary 28A80, 05C70}
+\keywords{Complete mixability, constant sum, Cantor distribution, singular distributions, Sierpi\'nski triangle, dependent rounding}
+
+\begin{abstract}
+A law is $n$-completely mixable if $n$ random variables with this law can have an almost surely constant sum. For an integer $b\ge3$ let $X_{b,p}=(b-1)\sum_{j\ge1}b^{-j}B_j$ with independent Bernoulli($p$) digits. No convolution power of this law has an absolutely continuous part. We show that $X_{b,p}$ is $n$-completely mixable whenever $(n-1)\min\{p,1-p\}\ge b$, and that $X_{b,1/2}$ is $n$-completely mixable exactly when $n$ is even or $n>b$. For the Cantor distribution this means $n=2$ and every $n\ge4$. The coupling passes the rounding error of each digit column to the next one while keeping the digits of each copy independent. It extends to finite alphabets of vector digits and to bounded vector digits. For uniform simplex digits in base $b$ with $m\mid b+1$ we find the completely mixable orders exactly. For the Sierpi\'nski triangle they are $n\ge3$.
+When the digit probabilities vary, two atomless laws with the same mean and arbitrarily close likelihood ratios can behave differently at every large order. We give examples with full support on $[0,1]$ for which one law is completely mixable at every order $n\ge3$ and the other at no order.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A probability law $F$ on $\R^d$ with finite mean $\mu$ is \emph{$n$-completely mixable} ($n$-CM) if there are random vectors $X_1,\dots,X_n$, each with law $F$, such that $X_1+\dots+X_n=n\mu$ almost surely. Gaffke and R\"uschendorf~\cite{GR81} showed that the uniform law on an interval is $n$-CM for every $n\ge2$. R\"uschendorf and Uckelmann~\cite{RU02} treated symmetric unimodal laws. Wang and Wang~\cite{WW11} characterized complete mixability for monotone densities, and Puccetti, Wang and Wang~\cite{PWW12} proved it for concave densities and for densities bounded below on their support. Wang and Wang~\cite{WW16} studied the analogous question for several different marginals. Wang's survey~\cite{Wang15} collects the open problems of the subject. Its Open Problem~7 asks whether every absolutely continuous law on a bounded interval is $n$-CM for all large $n$. This is proved in~\cite{Shm26a} for every law on a bounded interval with a nonzero absolutely continuous part. The argument applies as well to a law some finite convolution power of which has a nonzero absolutely continuous part.
+
+The binary digit laws considered first are singular, as is every finite convolution power of each of them. For an integer $b\ge3$ and $0<p<1$ let
+\begin{equation}\label{eq:X}
+X_{b,p}=(b-1)\sum_{j\ge1}b^{-j}B_j,\qquad B_1,B_2,\dots \text{ independent},\quad \PP(B_j=1)=p=1-\PP(B_j=0).
+\end{equation}
+Its mean is $p$ and it takes values in $[0,1]$. For $b=3$ and $p=1/2$ it is the middle-thirds Cantor distribution.
+
+\begin{theorem}\label{thm:main}
+Let $b\ge3$ and $0<p<1$.
+\begin{enumerate}
+\item The law of $X_{b,p}$ is $n$-CM whenever $(n-1)\min\{p,1-p\}\ge b$.
+\item The law of $X_{b,1/2}$ is $n$-CM if and only if $n$ is even or $n>b$.
+\item For every $r\ge1$ the law of the sum of $r$ independent copies of $X_{b,p}$ is singular with respect to Lebesgue measure.
+\end{enumerate}
+In particular the Cantor distribution is $n$-CM for $n=2$ and for every $n\ge4$, and is not $3$-CM.
+\end{theorem}
+
+Here is the idea for the Cantor distribution ($b=3$, $p=1/2$). For $n=4$, pair each copy $X$ with its reflection $1-X$. For $n=5$ there is no pairing, and we arrange that the five first digits contain $2$ or $3$ ones, so the first column misses its target $5/2$ by $D_1=\pm\tfrac12$. The four rows that did not toss the deciding coin have their next target moved from $\tfrac12$ to $\tfrac12\mp\tfrac38$. This shifts the expected count of the second column by $\mp\tfrac32=\mp bD_1$, which at the scale of the second column is exactly the error of the first. The targets $\tfrac12\pm\tfrac{b}{2(n-1)}$ stay in $[0,1]$ precisely when $n>b$.
+
+Part~(1) comes from a sharper criterion, \cref{thm:criterion}, stated in terms of the fractional parts of $np(1+b+\dots+b^{j-1})$, and \cref{prop:prefix} gives a matching family of necessary conditions. For $p=1/k$ with $k>b$ the order $n=(b-2)k+1$ fails while every $n\ge bk+1$ works (\cref{rem:sharp}), so a sufficient order of smaller size than $b/\min\{p,1-p\}$ cannot hold in general.
+
+% Direction of error transfer in the five-row example.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(305,89)
+\put(6,71){\makebox(74,13)[l]{Final coin}}
+\put(113,71){\makebox(65,13){Error $D_1$}}
+\put(208,71){\makebox(94,13){Next targets}}
+\put(0,41){\framebox(84,20){Heads, $K_1=3$}}
+\put(0,10){\framebox(84,20){Tails, $K_1=2$}}
+\put(89,51){\vector(1,0){21}}\put(89,20){\vector(1,0){21}}
+\put(114,41){\framebox(61,20){$+1/2$}}
+\put(114,10){\framebox(61,20){$-1/2$}}
+\put(180,51){\vector(1,0){21}}\put(180,20){\vector(1,0){21}}
+\put(205,41){\framebox(100,20){$1/8$ on four rows}}
+\put(205,10){\framebox(100,20){$7/8$ on four rows}}
+\end{picture}
+\caption{A first column for $n=5$, $p=1/2$ and $b=3$. In either branch the coin row retains target $1/2$. The four other targets change the expected next count by $-3D_1$.}
+\label{fig:carry}
+\end{figure}
+
+The construction is a coupling of digit rows. In each column the targets of the $n$ copies are rounded to bits by dependent rounding~\cite{AS04,GKPS06}, which leaves at most one coin to be tossed. The total then misses its target by less than one, and this error is handed to the next column through the targets of the other rows, multiplied by $b$. Since the correction a row receives has conditional mean zero given that row's own past, the digits of each row stay independent. The errors telescope, and their weight in the sum is $b^{-m}$ after $m$ columns.
+
+The same idea gives results for vector digits. Let $a_1,a_2,\dots$ be positive and summable with $B=\sup_ja_j/a_{j+1}<\infty$.
+
+\begin{theorem}\label{thm:alphabet}
+Let $v_1,\dots,v_m\in\R^d$, $m\ge2$, and let $L_1,L_2,\dots$ be independent labels with $\PP(L_j=l)=p_l>0$. The law of $\sum_ja_jv_{L_j}$ is $n$-CM whenever $(n-m+1)\min_lp_l\ge B$.
+\end{theorem}
+
+\begin{theorem}\label{thm:vector}
+Let $\nu$ be a law on $\R^d$ with mean zero and identity covariance, supported in the ball of radius $R$ about the origin and on a set of diameter $D$. Let $A_1,A_2,\dots$ be invertible $d\times d$ matrices with $\sum_j\|A_j\|<\infty$ and $B=\sup_j\|A_{j+1}^{-1}A_j\|<\infty$. If $V_1,V_2,\dots$ are independent with law $\nu$, then the law of $\sum_jA_jV_j$ is $n$-CM whenever $n-d\ge BR\sqrt d\,D$.
+\end{theorem}
+
+A bounded digit law with nonsingular covariance $\Sigma$ and mean $m$ is brought to this form by $V=m+\Sigma^{1/2}U$, which replaces $A_j$ by $A_j\Sigma^{1/2}$. The constants $B$, $R$ and $D$ are then those of $U$ and of the new matrices.
+
+Finally, an exact classification. Let $e_1,\dots,e_m$ be the standard basis of $\R^m$, $m\ge2$, let $b\ge2$, and let $I_1,I_2,\dots$ be independent and uniform on $\{1,\dots,m\}$. Put
+\begin{equation}\label{eq:Y}
+Y=(b-1)\sum_{j\ge1}b^{-j}e_{I_j}.
+\end{equation}
+For $m=3$ and $b=2$ this is the uniform law on the Sierpi\'nski triangle with vertices $e_1,e_2,e_3$. Since an affine bijection between affine hulls maps couplings with constant sum to couplings with constant sum, the basis may be replaced by any affinely independent points.
+
+\begin{theorem}\label{thm:simplex}
+Assume that $m$ divides $b+1$, and write $n=mk+r$ with $0\le r<m$. The law of $Y$ is $n$-CM if and only if
+\[
+r=0,\qquad\text{or}\qquad 1\le r<m,\quad n\ge b(m-r)\quad\text{and}\quad n\ne b.
+\]
+\end{theorem}
+
+For the Sierpi\'nski triangle this gives exactly $n\ge3$. For $m=3$ and $b=5$ it gives the multiples of $3$, the orders $n\equiv1\pmod 3$ from $10$ on, and the orders $n\equiv2\pmod3$ from $8$ on.
+
+\Cref{thm:main}(2) and \cref{thm:simplex} determine the set of completely mixable orders exactly, for a family of singular laws on the line and in the plane and higher dimensions. These laws are not covered by~\cite{Shm26a}, where tilting copies with a density absorbs the error of a quantile coupling. Here we pass the error to finer digits.
+
+The last result deals with probabilities that vary with the column. In \cref{sec:changes} we construct two laws with identical mean, comparable on every Borel set to within an arbitrarily small relative error. One has a constant-sum coupling for every sufficiently large order and the other has none. In base two both are atomless with full interval support. The proof pairs adjacent bits and uses an obstruction to an isolated integer error in a constant sum.
+
+\Cref{sec:odd} proves the necessity half of \cref{thm:main}(2), \cref{sec:criterion} the criterion behind \cref{thm:main}(1), \cref{sec:prefix} the necessary conditions and the singularity, and \cref{sec:alphabet,sec:vector,sec:simplex} prove \cref{thm:alphabet,thm:vector,thm:simplex}.
+
+\section{Odd orders below the base}\label{sec:odd}
+
+Let $p=1/2$. For $b\ge3$ the two first-level pieces $[0,1/b]$ and $[(b-1)/b,1]$ of the support of $X_{b,1/2}$ are disjoint, and the same holds at every scale. So $X_{b,1/2}$ determines its digits, and a coupling of $n$ copies is a coupling of $n$ rows of digits, the bits within each row independent and fair. Write $\varepsilon_{i,j}=2B_{i,j}-1$. Then $X_i=\tfrac12+\tfrac{b-1}2\sum_jb^{-j}\varepsilon_{i,j}$, and a constant sum $n/2$ means
+\[
+S+\sum_{i=1}^nY_i=0,\qquad S=\sum_{i=1}^n\varepsilon_{i,1},\qquad Y_i=\sum_{k\ge1}b^{-k}\varepsilon_{i,k+1}.
+\]
+
+\begin{proposition}\label{prop:odd}
+If $n$ is odd and $n\le b$, then $X_{b,1/2}$ is not $n$-CM. If $n$ is even, it is.
+\end{proposition}
+
+\begin{proof}
+The tail $\sum_{k\ge2}b^{-k}=1/(b(b-1))$ is smaller than $1/b$, so $Y_i$ has the sign of $\varepsilon_{i,2}$ and $|Y_i|=1/b+\varepsilon_{i,2}\sum_{k\ge2}b^{-k}\varepsilon_{i,k+1}$. As $\varepsilon_{i,2}$ is independent of the later digits of its row and has mean zero, $\E|Y_i|=1/b$. For odd $n$ the integer $S$ is odd, so
+\[
+1\le\E|S|=\E\Bigl|\sum_iY_i\Bigr|\le\sum_i\E|Y_i|=\frac nb.
+\]
+This rules out $n<b$. If $n=b$, equality in both bounds gives $|S|=1$ almost surely and $|\sum_iY_i|=\sum_i|Y_i|$, so all $Y_i$ have the sign of $-S$. Then $\varepsilon_{i,2}=-S$ for every $i$, and $\sum_i\varepsilon_{i,1}\varepsilon_{i,2}=-S^2=-1$ almost surely. But each $\varepsilon_{i,1}\varepsilon_{i,2}$ has mean zero, since the digits of a row are independent. For even $n$, pair each copy $X$ with $1-X$, which has the same law.
+\end{proof}
+
+\section{Passing the rounding error to the next column}\label{sec:criterion}
+
+Fix $n\ge2$, let $\alpha_0=0$, and let $\alpha_j\in[0,1)$ be the fractional part of $np+b\alpha_{j-1}$. Equivalently, $\alpha_j$ is the fractional part of $np(1+b+\dots+b^{j-1})$.
+
+\begin{theorem}\label{thm:criterion}
+Suppose that for every $j\ge1$ with $\alpha_j\ne0$,
+\begin{equation}\label{eq:criterion}
+b(1-\alpha_j)\le(n-1)p\qquad\text{and}\qquad b\alpha_j\le(n-1)(1-p).
+\end{equation}
+Then $X_{b,p}$ is $n$-CM.
+\end{theorem}
+
+\Cref{thm:main}(1) follows, since both left sides are at most $b$. For $p=1/2$ and odd $n$ the only nonzero value of $\alpha_j$ is $1/2$, and \eqref{eq:criterion} reads $n>b$. Together with \cref{prop:odd}, this proves \cref{thm:main}(2).
+
+\begin{proof}[Proof of \cref{thm:criterion}]
+We build $n$ rows of bits $B_{i,j}$, column by column. Column $j$ starts from targets $x_{i}^{(j)}\in[0,1]$, all equal to $p$ in the first column.
+
+\emph{Rounding a column.} Let $x\in[0,1]^n$ with sum $t$. If two entries of $x$ lie strictly between $0$ and $1$, move along the difference of the two corresponding unit vectors, in either direction, until one of them reaches $0$ or $1$, and choose between the two endpoints with the probabilities that keep the mean equal to $x$. Each step fixes another entry, and the sum stays $t$. After at most $n$ steps we have a random $V\in[0,1]^n$ with $\E[V\mid x]=x$, sum $t$ and at most one fractional entry. If there is one, replace it by a bit equal to $1$ with probability equal to that entry, using fresh randomness. Call its row the coin row. The result is a vector of bits $B_{\cdot,j}$ with $\E[B_{i,j}\mid x]=x_i$. Put
+\[
+D_j=\sum_iB_{i,j}-t.
+\]
+If $t$ is an integer there is no fractional entry and $D_j=0$. Otherwise $D_j=B_c-V_c$ for the coin row $c$, so $D_j\in\{1-\{t\},-\{t\}\}$, where $\{t\}$ is the fractional part of $t$.
+
+\emph{Passing the error on.} Give the coin row the correction $Z_{c,j}=0$, and every other row $Z_{i,j}=D_j/(n-1)$. If there is no coin row all corrections are $0$. The targets for column $j+1$ are $x_i^{(j+1)}=p-bZ_{i,j}$.
+
+\emph{Feasibility.} The targets of column $j$ sum to $t_j=np-bD_{j-1}$, with $D_0=0$. Since $\sum_iB_{i,j-1}$ is an integer and $b$ is an integer, $bD_{j-1}\equiv-b\{t_{j-1}\}\pmod 1$, so $\{t_j\}=\{np+b\{t_{j-1}\}\}$, and by induction $\{t_j\}=\alpha_j$. If $\alpha_j\ne0$ then $D_j=1-\alpha_j$ or $D_j=-\alpha_j$, and the new targets $p-b(1-\alpha_j)/(n-1)$ and $p+b\alpha_j/(n-1)$ lie in $[0,1]$ exactly by \eqref{eq:criterion}.
+
+\emph{Independence within a row.} Let $\cF_j$ be generated by all choices made in columns $1,\dots,j$. We claim that
+\begin{equation}\label{eq:zeromean}
+\E\bigl[Z_{i,j}\bigm|\cF_{j-1},V,B_{i,j}\bigr]=0,
+\end{equation}
+where $V$ is the rounded vector of column $j$. In the coin row $Z_{i,j}=0$. In any other row $B_{i,j}=V_i$ is already fixed by $V$, while $D_j=B_c-V_c$ and $B_c$ is a fresh coin with mean $V_c$. Now $\E[B_{i,j+1}\mid\cF_j]=x^{(j+1)}_i=p-bZ_{i,j}$, and conditioning on $\cF_{j-1},V,B_{i,j}$ and then on $B_{i,1},\dots,B_{i,j}$ gives $\E[B_{i,j+1}\mid B_{i,1},\dots,B_{i,j}]=p$ by \eqref{eq:zeromean}. Also $\E B_{i,1}=p$. So the bits of each row are independent Bernoulli($p$), and $X_i=(b-1)\sum_jb^{-j}B_{i,j}$ has the law of $X_{b,p}$.
+
+\emph{The sum.} Let $K_j=\sum_iB_{i,j}$. Then $K_j-np=D_j-bD_{j-1}$, and
+\[
+\sum_{j=1}^mb^{-j}(K_j-np)=\sum_{j=1}^m\bigl(b^{-j}D_j-b^{-(j-1)}D_{j-1}\bigr)=b^{-m}D_m\to0,
+\]
+since $|D_m|<1$. Multiplying by $b-1$ gives $\sum_iX_i=np$.
+\end{proof}
+
+\begin{remark}\label{rem:weights}
+The same proof works for $\sum_ja_jB_j$ with positive summable weights $a_j$, with $b$ replaced in the update by $a_j/a_{j+1}$. The error after $m$ columns is $a_mD_m$. Without the arithmetic of the fractional parts one only knows $|D_j|<1$, and the condition becomes $(n-1)\min\{p,1-p\}\ge\sup_ja_j/a_{j+1}$.
+\end{remark}
+
+\section{Necessary conditions and singularity}\label{sec:prefix}
+
+The criterion of \cref{thm:criterion} has a converse of the same shape, with $b$ and $n-1$ replaced by $b-1$ and $n$. This section proves it and then the singularity statement of \cref{thm:main}(3).
+
+\begin{proposition}\label{prop:prefix}
+If $X_{b,p}$ is $n$-CM, then for every $j$ with $\alpha_j\ne0$
+\[
+(b-1)(1-\alpha_j)\le np\qquad\text{and}\qquad(b-1)\alpha_j\le n(1-p).
+\]
+If $np$ is an integer, $X_{b,p}$ is $n$-CM.
+\end{proposition}
+
+\begin{proof}
+The digits are determined by $X_{b,p}$ up to a null set. In a coupling with constant sum, let $K_k$ be the number of ones in column $k$ and $P_j=\sum_{k=1}^jb^{j-k}K_k$, an integer with mean $M_j=np(b^j-1)/(b-1)$, whose fractional part is $\alpha_j$. From $\sum_kb^{-k}K_k=np/(b-1)$,
+\[
+P_j=\frac{npb^j}{b-1}-\sum_{k>j}b^{j-k}K_k,\qquad 0\le\sum_{k>j}b^{j-k}K_k\le\frac n{b-1},
+\]
+so $-n(1-p)/(b-1)\le P_j-M_j\le np/(b-1)$. If $M_j$ is not an integer, the integer $P_j$, whose mean is $M_j$, is at least $M_j+1-\alpha_j$ with positive probability and at most $M_j-\alpha_j$ with positive probability. Both inequalities follow. If $np$ is an integer, choose in each column an independent uniformly random set of $np$ rows to carry the ones.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,89)
+\put(0,70){\makebox(90,13)[l]{Prefix count}}
+\put(90,72){\line(1,0){210}}
+\put(105,68){\line(0,1){8}}\put(183,66){\line(0,1){12}}\put(260,68){\line(0,1){8}}
+\put(82,48){\makebox(46,14){$\lfloor M_j\rfloor$}}
+\put(160,48){\makebox(46,14){$M_j$}}
+\put(237,48){\makebox(46,14){$\lceil M_j\rceil$}}
+\put(183,36){\vector(-1,0){78}}\put(183,36){\vector(1,0){77}}
+\put(120,14){\makebox(46,14){$\alpha_j$}}
+\put(199,14){\makebox(46,14){$1-\alpha_j$}}
+\put(0,28){\makebox(90,13)[l]{Required reach}}
+\end{picture}
+\caption{An integer prefix count with nonintegral mean $M_j$ must reach both sides of its mean. The two distances give the lower bounds in \cref{prop:prefix}. The picture shows $\alpha_j=1/2$.}
+\label{fig:prefix}
+\end{figure}
+
+\begin{remark}\label{rem:sharp}
+Let $p=1/k$ with $k>b$ and $n=(b-2)k+1$. Then $\alpha_1=1/k$ and $(b-1)(1-1/k)-np=1-b/k>0$, so $X_{b,1/k}$ is not $n$-CM, while it is $n$-CM for every $n\ge bk+1$ by \cref{thm:main}(1). The two orders differ by a factor tending to $1$ as $b$ grows.
+\end{remark}
+
+\begin{proposition}\label{prop:singular}
+For every $r\ge1$ the law of the sum $T$ of $r$ independent copies of $X_{b,p}$ is carried by a Borel set of Lebesgue measure zero.
+\end{proposition}
+
+\begin{proof}
+Write $\e(x)=\exp(2\pi\mathrm ix)$. By independence,
+\[
+\E\,\e(T)=\prod_{j\ge1}\bigl(1-p+p\,\e((b-1)b^{-j})\bigr)^r.
+\]
+A factor vanishes only if $p=1/2$ and $(b-1)b^{-j}\equiv\tfrac12\pmod1$, that is, $2(b-1)=b^j$, which is impossible for $b\ge3$. Before taking the $r$th power, the individual factors differ from $1$ by at most $2\pi(b-1)b^{-j}$, so the product converges to a nonzero number $\lambda$.
+
+Write $T=\sum_jb^{-j}c_j$ with $c_j=(b-1)K_j$, where the $K_j$ are independent binomial($r,p$) variables. Modulo one, $b^kT\equiv\sum_{l\ge1}b^{-l}c_{k+l}$. Fix $L$ and let $f_L(k)=\e\bigl(\sum_{l=1}^Lb^{-l}c_{k+l}\bigr)$. For $k$ in a fixed residue class modulo $L$ the variables $f_L(k)$ use disjoint blocks of the sequence $(c_j)$, so they are independent and identically distributed, and the strong law of large numbers applied to each class gives $N^{-1}\sum_{k<N}f_L(k)\to\E f_L(0)$ almost surely. Since $|\e(x)-\e(y)|\le2\pi|x-y|$ and the omitted tail is at most $rb^{-L}$, both $|f_L(k)-\e(b^kT)|$ and $|\E f_L(0)-\lambda|$ are at most $2\pi rb^{-L}$. Taking all $L$ at once, $N^{-1}\sum_{k<N}\e(b^kT)\to\lambda$ almost surely.
+
+For Lebesgue-almost every $x\in[0,1)$ the same argument with independent uniform base-$b$ digits gives $N^{-1}\sum_{k<N}\e(b^kx)\to\int_0^1\e(y)\,dy=0$, and the statement passes to $\R$ by integer translation. So the law of $T$ is carried by the Borel set where these averages tend to $\lambda\ne0$, which is Lebesgue-null.
+\end{proof}
+
+\section{A finite alphabet of vectors}\label{sec:alphabet}
+
+\begin{proof}[Proof of \cref{thm:alphabet}]
+Work with labels. We keep an $n\times m$ matrix $P$ of targets whose rows are probability vectors, all equal to $p=(p_1,\dots,p_m)$ at the start.
+
+\emph{First rounding.} Draw a bipartite graph between rows and labels with an edge for every entry of $P$ strictly between $0$ and $1$. Along a cycle, add and subtract a common amount alternately. This keeps every row sum and every column sum. Move to one of the two extreme positions, with the probabilities that keep the mean equal to $P$. Each step removes an edge, and we stop when the graph is a forest. This is dependent rounding~\cite{GKPS06}. Call the result $Q$. A row with no edge is concentrated on one label. Call it deterministic. A row with an edge has at least two, since its entries sum to $1$. Delete the isolated rows and let $s$ count those left. The forest has $s+m$ vertices and between $2s$ and $s+m-1$ edges, so $s\le m-1$.
+
+\emph{Second rounding.} Let $t_l=\sum_iQ_{i,l}$. Add an auxiliary row with entries $\lceil t_l\rceil-t_l$. All row and column sums of the enlarged matrix are now integers. Apply the same cycle moves to its fractional entries, keeping every entry in $[0,1]$. A forest of fractional entries with integral margins is empty, since the margin at a leaf would not be an integer. The deterministic rows of $Q$ are never touched. The result assigns one label to each original row. The conditional mean of the resulting indicator matrix is $Q$, and the count $K_l$ of label $l$ is $\lceil t_l\rceil$ or $\lfloor t_l\rfloor$. If $t_l$ is integral, the corresponding auxiliary entry is fixed at zero.
+
+\emph{Corrections.} Let $D=(K_l-t_l)_{l=1}^m$, so $\sum_lD_l=0$ and $|D_l|<1$. Let $r\ge n-m+1$ be the number of deterministic rows. Give each deterministic row the correction $Z_i=D/r$ and every other row $Z_i=0$, and use the targets $p-(a_j/a_{j+1})Z_i$ in the next column. Their entries sum to $1$ and are nonnegative because $(a_j/a_{j+1})/r\le B/(n-m+1)\le\min_lp_l$. The column sums of the new matrix are $np-(a_j/a_{j+1})D$.
+
+Given the past, $Q$ and the label of a deterministic row, $D$ has mean zero, because the second rounding preserves expectations and the label of that row is fixed by $Q$. So, as in the proof of \cref{thm:criterion}, each row's labels are independent with law $p$. For each label $l$, the first count satisfies $K_{1,l}-np_l=D_{1,l}$. Subsequent counts satisfy $K_{j,l}-np_l=D_{j,l}-(a_{j-1}/a_j)D_{j-1,l}$ for $j\ge2$. Hence $\sum_{j=1}^N a_j(K_{j,l}-np_l)=a_ND_{N,l}\to0$. Applying the linear map that sends label $l$ to $v_l$ gives $\sum_i\sum_ja_jv_{L_{i,j}}=n\sum_lp_lv_l\sum_ja_j$, which is $n$ times the mean.
+\end{proof}
+
+All choices above are made along a finitely branching tree once an order of the cycles is fixed, so no measurable selection is needed.
+
+\section{Bounded vector digits}\label{sec:vector}
+
+\begin{lemma}\label{lem:balance}
+Let $\nu_1,\dots,\nu_s$ be finitely supported laws on $\R^d$, each supported on a set of diameter at most $D$. There is a coupling $(W_1,\dots,W_s)$ of them such that every value of $W_1+\dots+W_s$ with positive probability lies within distance $\sqrt{\min\{s,d\}}\,D$ of every other such value, and so within that distance of the mean.
+\end{lemma}
+
+\begin{proof}
+Couplings of finitely supported laws form a compact polytope. Take one that minimizes $\E\|\sum_iW_i\|^2$. Let $w=(w_i)$ and $w'=(w'_i)$ be two configurations of positive probability, with sums $\sigma$ and $\sigma'$, and let $v_i=w_i-w'_i$ and $v=\sigma-\sigma'$. Exchanging the entries of a set $I$ of rows between the two configurations, on a small common mass, keeps all marginals, so it cannot lower the objective. With $u=\sum_{i\in I}v_i$ this says $\|\sigma-u\|^2+\|\sigma'+u\|^2\ge\|\sigma\|^2+\|\sigma'\|^2$, that is, $\|u\|^2\ge\langle u,v\rangle$, or
+\begin{equation}\label{eq:swap}
+\Bigl\|\sum_{i\in I}v_i-\frac v2\Bigr\|^2\ge\frac{\|v\|^2}4\qquad\text{for every }I.
+\end{equation}
+The point $(1/2,\dots,1/2)$ lies in the polytope $\{\tau\in[0,1]^s:\sum_i\tau_iv_i=v/2\}$. Let $\tau$ be a vertex of it. At most $\min\{s,d\}$ coordinates of $\tau$ are fractional. Put each $i$ in a random set $I$ independently with probability $\tau_i$. Then $\E\sum_{i\in I}v_i=v/2$ and, by \eqref{eq:swap},
+\[
+\frac{\|v\|^2}4\le\E\Bigl\|\sum_{i\in I}v_i-\frac v2\Bigr\|^2=\sum_i\tau_i(1-\tau_i)\|v_i\|^2\le\frac{\min\{s,d\}D^2}4.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:vector}]
+Suppose first that $\nu$ is finitely supported. We keep $n$ target laws $\nu_i^{(j)}$ on the support of $\nu$, all equal to $\nu$ at the start, given by densities with respect to $\nu$.
+
+\emph{Rounding.} Consider the vectors of weights $(\nu_i(\{v\}))_{i,v}$ subject to the $n$ row constraints $\sum_v\nu_i(\{v\})=1$ and the $d$ constraints that fix $\sum_i\sum_v\nu_i(\{v\})v$. At a vertex of this polytope at most $n+d$ weights are positive, since otherwise the columns of the constraint matrix belonging to the positive weights are dependent and the point can be moved in both directions. Move in a nonzero direction supported on the positive entries and preserving the constraints, until a weight vanishes in each direction. Choose the two endpoints with probabilities preserving the current mean. Iterating reduces the number of positive entries until a vertex is reached. Each weight is preserved in expectation. At the vertex at least $r\ge n-d$ rows are deterministic. Sample the at most $d$ others jointly by \cref{lem:balance}, and let $D_j$ be the difference between the sum of the sampled column and its conditional mean. Then $\|D_j\|\le\sqrt d\,D$.
+
+\emph{Corrections.} Give each deterministic row $Z_i=D_j/r$ and every other row $Z_i=0$, and use the density
+\[
+1-\bigl\langle A_{j+1}^{-1}A_jZ_i,\,v\bigr\rangle
+\]
+with respect to $\nu$ as the next target of row $i$. Since
+\[
+|\langle A_{j+1}^{-1}A_jZ_i,v\rangle|\le \frac{B\,\|D_j\|\,R}{r}\le\frac{BR\sqrt d\,D}{n-d}\le1,
+\]
+it is a probability density, and because $\nu$ has mean zero and identity covariance its mean is $-A_{j+1}^{-1}A_jZ_i$. Given the past, the vertex and the value of a deterministic row, $D_j$ has mean zero, so as before each row has independent digits with law $\nu$.
+
+\emph{The sum.} Let $S_j$ be the sum of column $j$. Its conditional mean is $-A_{j}^{-1}A_{j-1}D_{j-1}$ for $j\ge2$ and $0$ for $j=1$, so $A_jS_j=A_jD_j-A_{j-1}D_{j-1}$ and $\sum_{j\le m}A_jS_j=A_mD_m$, which tends to $0$.
+
+\emph{General $\nu$.} For $l\ge1$ partition the support of $\nu$ into finitely many Borel sets of diameter at most $1/l$. On each piece of positive mass, replace the conditional law by a finitely supported law with the same first and second moments, supported in the closure of the piece (Carath\'eodory's theorem applied to the conditional mean of $(v,vv^{\top})$). The new law $\nu_l$ has mean zero, identity covariance and the same $R$ and $D$, and $\nu_l\to\nu$ weakly. The series laws converge as well, by convergence of the finite partial sums and the uniform tail bound $R\sum_{j>L}\|A_j\|$. The couplings for $\nu_l$ live on a common compact set. A weak limit point has the right marginals and is carried by the closed set where the sum is constant.
+\end{proof}
+
+\section{Simplex digits}\label{sec:simplex}
+
+Throughout, $m\mid b+1$, $n=mk+r$ with $0\le r<m$, and $h=m-r$. The mean of $Y$ is $(1/m,\dots,1/m)$.
+
+\begin{proof}[Proof of necessity in \cref{thm:simplex}]
+Each coordinate of $Y$ is $(b-1)\sum_jb^{-j}\mathbf 1[I_j=l]$, a base-$b$ expansion with digits in $\{0,b-1\}$, which determines the digits except on a null set. So a coupling of $n$ copies is a coupling of $n$ rows, with independent uniform labels within each row. The rows may depend on each other. Let $r\ge1$. The first column holds $n=mk+r$ labels, so some label $l$ appears at least $k+1$ times. Coordinate $l$ of the sum is $n/m$ and the later columns contribute a nonnegative amount, so $(b-1)(k+1)/b\le n/m$. Multiplying out, $n\ge(b-1)h$. Since $b\equiv-1\pmod m$ we have $bh\equiv r\equiv n\pmod m$, and as $h<m$ this forces $n\ge bh$.
+
+Now let $n=b$, so $r=m-1$, $h=1$ and $k+1=(b+1)/m$. A first-column count is at most $bn/(m(b-1))=(b+1)/m+1/(m(b-1))<k+2$, so all counts are at most $k+1$. They sum to $b=m(k+1)-1$, so $m-1$ labels appear $k+1$ times and one label appears $k$ times. For a label appearing $k+1$ times, the remaining contribution to its coordinate is $n/m-(b-1)(k+1)/b=1/(bm)$, so its count in the second column is at most $b/(m(b-1))$, which is less than $1$ since $m\ge3$ or $b\ge3$. Hence the whole second column carries the deficient label, and exactly $k$ rows have the same label in both columns. By independence within each row, the expected number of such rows is $n/m=k+(m-1)/m>k$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in \cref{thm:simplex}]
+The labels are placed two columns at a time, with counts chosen so that every label gets the same weighted total in each pair of columns. It remains to make the two labels of each row independent and uniform, which comes down to the expected number of rows carrying one label in both columns.
+
+If $r=0$, put $k$ copies of each label in every column and permute each column independently and uniformly.
+
+Let $1\le r<m$, $n\ge bh$ and $n\ne b$. We fill the columns two at a time. Call $r$ labels heavy and $h$ labels light, and use the counts
+\[
+a_i=\begin{cases}k+1&\text{heavy}\\k&\text{light}\end{cases}\qquad\text{in the first column},\qquad
+c_i=\frac{n(b+1)}m-ba_i=\begin{cases}(n-bh)/m&\text{heavy}\\(n+br)/m&\text{light}\end{cases}
+\]
+in the second. These are nonnegative integers, since $m\mid b+1$ and $n\ge bh$. Each column has $n$ entries and $ba_i+c_i=n(b+1)/m$ is the same for every label. A pair of columns at positions $2s-1,2s$ therefore contributes $(b-1)b^{-2s}n(b+1)/m$ to every coordinate, and summing over $s$ gives $n/m$.
+
+It remains to place the entries so that the expected number of rows carrying the same label in both columns is exactly $n/m$. Matching as many equal labels as possible gives
+\[
+M=\sum_i\min\{a_i,c_i\}=r\,\frac{n-bh}m+hk=n-\frac{(b+1)rh}m,
+\]
+using $(n-bh)/m\le k+1$ and $(n+br)/m\ge k$. The leftover entries are heavy in the first column and light in the second, so they create no further matches. Now $M\ge n/m$ is equivalent to $(m-1)n\ge(b+1)rh$. If $r\le m-2$ this follows from $n\ge bh$ and $b(m-1-r)\ge r$, which holds because $b\ge m-1$. If $r=m-1$ then $h=1$ and it reads $n\ge b+1$, which holds since $n\ge b$ and $n\ne b$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(300,112)
+\put(0,94){\makebox(144,15){No matches}}
+\put(156,94){\makebox(144,15){Two matches}}
+\multiput(35,71)(0,-21){4}{\framebox(27,17){}}\multiput(85,71)(0,-21){4}{\framebox(27,17){}}
+\multiput(191,71)(0,-21){4}{\framebox(27,17){}}\multiput(241,71)(0,-21){4}{\framebox(27,17){}}
+\put(35,71){\makebox(27,17){A}}\put(35,50){\makebox(27,17){A}}\put(35,29){\makebox(27,17){B}}\put(35,8){\makebox(27,17){C}}
+\put(85,71){\makebox(27,17){B}}\put(85,50){\makebox(27,17){C}}\put(85,29){\makebox(27,17){C}}\put(85,8){\makebox(27,17){B}}
+\put(191,71){\makebox(27,17){A}}\put(191,50){\makebox(27,17){A}}\put(191,29){\makebox(27,17){B}}\put(191,8){\makebox(27,17){C}}
+\put(241,71){\makebox(27,17){B}}\put(241,50){\makebox(27,17){C}}\put(241,29){\makebox(27,17){B}}\put(241,8){\makebox(27,17){C}}
+\put(218,37.5){\linethickness{1pt}\line(1,0){23}}\put(218,16.5){\linethickness{1pt}\line(1,0){23}}
+\end{picture}
+\caption{Four copies of the Sierpi\'nski law, $m=3$ and $b=2$. Each label has weighted count four in both arrays. Choosing the right array with probability $2/3$ gives $4/3$ expected matches before permuting rows and labels.}
+\label{fig:simplex}
+\end{figure}
+
+For a placement with at most $\lfloor n/m\rfloor$ matches, fix the first column and match its entries to entries of the second column with a different label, after adding $\lfloor n/m\rfloor$ dummy entries to the second column that may be matched to anything. By Hall's theorem~\cite{Hal35} a complete matching exists if every set of first-column entries has enough neighbours. A set containing two labels sees all $n$ real entries. A set of entries of one label $i$ sees $n-c_i$ real entries and the dummies, so the condition is $a_i+c_i-n\le\lfloor n/m\rfloor$, or equivalently $a_i+c_i-n\le n/m$ since the left side is an integer. The largest value of $a_i+c_i$ occurs for light labels and equals $(2n+(b-1)r)/m$, so the condition is $(b-1)r\le(m-1)n$, which follows from $(m-1)n\ge(b+1)rh\ge(b-1)r$. Remove the dummies and fill their places with the remaining second-column entries. At most $\lfloor n/m\rfloor$ rows match.
+
+Choose between the two placements at random so that the expected number of matches is $n/m$. Then apply an independent uniformly random permutation of the rows, and one independent uniformly random permutation of the labels to both columns. A given row now has equal labels with probability $1/m$, and by the symmetry under label permutations every diagonal pair of labels has probability $1/m^2$ and every off-diagonal pair has probability $(1-1/m)/(m(m-1))=1/m^2$. So each row's two labels are independent and uniform. Repeating with independent randomness on each block of two columns gives rows of independent uniform labels and a constant sum.
+\end{proof}
+
+\section{Changing the digit probabilities}\label{sec:changes}
+
+For a sequence $0<p_j<1$ let
+\[
+ X=(b-1)\sum_{j\ge1}b^{-j}B_j,\qquad \PP(B_j=1)=p_j,
+\]
+with independent digits. Here $b$ may also equal $2$. The rounding argument of \cref{thm:criterion}, using only $|D_j|<1$, works with initial target $p_1$ and updates $p_{j+1}-bZ_{i,j}$. In particular it gives complete mixability whenever
+\[
+ (n-1)\inf_j\min\{p_j,1-p_j\}\ge b.
+\]
+There is no uniformity at the opposite extreme, even if we keep the mean and change every event probability by an arbitrarily small relative amount.
+
+\begin{theorem}\label{thm:nearby}
+For each integer $b\ge2$ there is an atomless law $\mu$ of the above form with mean $1/(b+1)$, whose completely mixable orders are exactly $n\ge b+1$. For every $0<\epsilon<1$ there is another such digit law $\nu$ of the same mean with
+\begin{equation}\label{eq:comparison}
+ (1-\epsilon)\mu(D)\le\nu(D)\le(1+\epsilon)\mu(D)
+ \qquad\text{for every Borel set }D,
+\end{equation}
+which has no completely mixable order. The two laws have the same support, equal to $[0,1]$ for $b=2$. Each of their finite convolution powers is carried by a set of Hausdorff dimension zero.
+\end{theorem}
+
+\begin{proof}
+Put $C=2b+1$. Group the bits in consecutive pairs. Write $t_k$ for the probability of a one in position $2k-1$ and $s_k$ for the probability of a zero in position $2k$. For the first law use
+\begin{equation}\label{eq:squares}
+ t_k=\begin{cases}1/(Cm)& k=m^2,\ m\ge1,\\ b^{-k}/C&\text{otherwise},\end{cases}
+ \qquad s_k=bt_k .
+\end{equation}
+Let $U_k=b B_{2k-1}+B_{2k}$. Its mean is one, so $X=(b-1)\sum_{k\ge1} b^{-2k}U_k$ has mean $1/(b+1)$. Since $1$ belongs to the support, a constant sum $n/(b+1)$ requires $n\ge b+1$.
+
+\emph{The couplings.} Fix $b+1\le n\le 2b+1$ and one pair $k$. Write $t=t_k$. With probability $nt\le1$ choose a single large entry, equal to $b+1$ with conditional probability $1-bt$ and to $b$ otherwise. For a chosen entry $u$, put $u-1$ zeros beside it and fill the remaining places with ones. If there is no large entry, use only ones. Permute the $n$ positions uniformly. The sum is $n$ in every case. The probabilities of $b+1$ and $b$ at each position are $t(1-bt)$ and $bt^2$. The probability of zero is
+\[
+ t\big[b(1-bt)+(b-1)bt\big]=bt(1-t).
+\]
+These are the probabilities of $U_k$, with the remaining mass at one. Each of the four values encodes one pair of bits uniquely. Independent repetitions across $k$ therefore give the required law in each row. Adding orders by concatenating couplings covers every $n\ge b+1$, since the starting interval contains $b+1$ consecutive orders beginning with $b+1$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,65)
+\put(0,48){\makebox(38,12)[l]{$1-3t$}}
+\put(0,26){\makebox(38,12)[l]{$3t(1-2t)$}}
+\put(0,4){\makebox(38,12)[l]{$6t^2$}}
+\multiput(60,46)(28,0){3}{\framebox(25,16){$1$}}
+\put(60,24){\framebox(25,16){$3$}}\multiput(88,24)(28,0){2}{\framebox(25,16){$0$}}
+\put(60,2){\framebox(25,16){$2$}}\put(88,2){\framebox(25,16){$0$}}\put(116,2){\framebox(25,16){$1$}}
+\put(153,32){\vector(1,0){28}}
+\put(190,43){\makebox(120,14)[l]{Uniformly permute the entries.}}
+\put(190,24){\makebox(120,14)[l]{Each triple sums to $3$.}}
+\put(190,5){\makebox(120,14)[l]{Each entry encodes two bits.}}
+\end{picture}
+\caption{The coupling for the law in \cref{eq:squares} for $b=2$, $n=3$. The left column gives the three probabilities before permutation. Here $t=t_k$.}
+\label{fig:pairs}
+\end{figure}
+
+\emph{Keeping the mean.} For the second law leave $t_k$ unchanged. Put $\delta=\epsilon/8$ and replace $s_k$ by $s'_k=s_k+\Delta_k$, where
+\[
+ \Delta_{m^2}=\frac{\delta}{m^2}s_{m^2}\quad(m\ge2),\qquad
+ \Delta_1=-\sum_{m\ge2}b^{2-2m^2}\Delta_{m^2},\qquad
+ \Delta_k=0\quad\text{at nonsquares}.
+\]
+Then $\sum b^{-2k}\Delta_k=0$. Both means are the same. The relative changes $\gamma_k=|\Delta_k|/s_k$ satisfy
+\[
+ \sum_k\gamma_k
+ =\delta\sum_{m\ge2}\left(\frac1{m^2}+\frac{b^{2-2m^2}}{m^3}\right)
+ <2\delta.
+\]
+Since $0<s_k<1/2$, both outcomes still have positive probability and the ratio of new to old probability for either outcome lies between $1-\gamma_k$ and $1+\gamma_k$. For any finite initial string the ratio is at least $1-\sum\gamma_k$ and at most $\exp(\sum\gamma_k)\le1+\epsilon$. The inequalities extend from the algebra of finite unions of cylinders to all Borel events by monotone convergence, and then pass to the series. This proves \cref{eq:comparison}.
+
+\emph{Support and dimension.} Every finite string has positive probability. Both laws have support $\{(b-1)\sum b^{-j}u_j:u_j\in\{0,1\}\}$, which is the full interval for $b=2$. The probability of any individual digit sequence is zero since $\sum_m t_{m^2}=\infty$ and $t_k<1/2$. A point has at most two expansions, so the laws are atomless, and the digits are determined almost surely. At nonsquare positions $k$, the probabilities that the pair differs from $(0,1)$ sum to a finite number. Almost surely only finitely many such exceptions occur. If their locations and values are fixed, the first $N$ pairs allow at most $4^{\lfloor\sqrt N\rfloor}$ strings, each giving an interval of length $b^{-2N}$. For a sum of $r$ copies, fixing the exceptions for each copy gives at most $4^{r\lfloor\sqrt N\rfloor}$ intervals of length $rb^{-2N}$. The sum of any positive powers of their lengths tends to zero. Taking the countable union over the finite exceptions proves the dimension assertion.
+
+\emph{Why the perturbed law fails at every order.} Suppose a coupling of $n$ copies of the second law has constant sum. Write
+\[
+ D_k=\sum_{i=1}^n \big(bB_{i,2k-1}+B_{i,2k}-1\big),\qquad Q=b^2.
+\]
+The $D_k$ are integers, $|D_k|\le bn$ and
+\begin{equation}\label{eq:integer}
+ \sum_{k\ge1} Q^{-k}D_k=0,\qquad \E D_k=-n\Delta_k .
+\end{equation}
+Choose $H$ large enough that $Q^{H+1}>bn+1$ and $bnQ^{-H}/(Q-1)<1/2$. If $k>H$ and $D_\ell=0$ for $0<|\ell-k|\le H$, then $D_k=0$. Indeed, multiply the series in \cref{eq:integer} by $Q^k$. The earlier terms sum to a multiple of $Q^{H+1}$ and the later terms have absolute sum less than $1/2$. The integer $D_k$ must cancel the earlier sum exactly, so its size forces it to vanish.
+
+In particular, $D_k\ne0$ requires a pair different from $(0,1)$ in at least one row at a neighbouring index. A union bound gives
+\begin{equation}\label{eq:isolated}
+ n|\Delta_k|\le\E|D_k|\le bn^2\sum_{0<|\ell-k|\le H}(t_\ell+s'_\ell).
+\end{equation}
+Take $k=m^2$ with $m$ large. Every neighbour in the sum is a nonsquare, so the right side is $O_{b,n,H}(b^{-m^2})$. The left side equals $n\delta b/(Cm^3)$. This is a contradiction for each fixed $n$.
+\end{proof}
+
+The example with $b=2$ answers the question of eventual complete mixability for arbitrary atomless laws of full interval support in the negative. It is consistent with the positive result for a nonzero absolutely continuous component in~\cite{Shm26a}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Which orders are possible for biased Bernoulli digits? For $\alpha_j\ne0$, \cref{thm:criterion} requires $b(1-\alpha_j)\le(n-1)p$, whereas \cref{prop:prefix} gives only $(b-1)(1-\alpha_j)\le np$. The coupling sends the entire error to the next column and leaves one row out.
+\item Which sequences $p_j$ tending alternately to zero and one give all sufficiently large orders? The obstruction in \cref{eq:isolated} uses long gaps between indices with appreciable fluctuations. The bound may say little when those indices are close together.
+\item Does a uniform doubling condition on an atomless law with full interval support force complete mixability for all large orders? Here doubling means that the mass of a concentric interval of twice the radius is at most a fixed multiple of the original mass for every center in the support. In the binary example of \cref{thm:nearby}, the mass ratio of adjacent dyadic intervals of the same length can be arbitrarily large, which doubling forbids.
+\item What is the optimal dependence on $d$ in the condition $n-d\ge BR\sqrt d\,D$ of \cref{thm:vector}? The factor $\sqrt d$ comes from \cref{lem:balance}, which balances up to $d$ undetermined rows at once. It remains possible that a rounding rule using the entire sequence of matrices might lower this cost.
+\item What replaces \cref{thm:simplex} when $m$ does not divide $b+1$? The necessity argument uses the congruence $b\equiv-1\pmod m$. The sufficiency argument requires integral counts for a pair of columns. Longer blocks allow other divisibilities but require the full joint law of more than two labels in a row.
+\end{enumerate}
+
+\section*{Code and data availability}
+The \href{https://github.com/yspennstate/complete-mixability-random-digit-series}{repository} contains the paper and two Python programs in the \texttt{code} directory. The first, \texttt{check\_digits.py}, simulates the rounding rule, compares the sum with the mean of the truncated series and checks two-bit frequencies against their product probabilities. It also checks the simplex counts for $2\le m\le6$, $2\le b<40$ with $m\mid b+1$ and $1\le n<4b+10$. The second, \texttt{check\_nearby.py}, uses exact rational arithmetic to check finite cases of the pair construction, the mean correction, the bounds on probabilities of finite strings and the obstruction in \cref{eq:isolated}. The proofs do not rely on these checks. No external data were used.
+
+\section*{Acknowledgements and funding}
+\ACKNOWLEDGMENTS\FUNDING
+
+The work used the shared research memory described in~\cite{MathBrainPaper}. The public methodology notes describe how the systems organize the mathematical work~\cite{MathBrainRepo} and record and compare their results~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed this research as part of the Math Brain project. In December 2026 Codex (OpenAI) developed the constructions for the stationary digit laws. Two instances of Claude Opus~5.5 (Anthropic) independently checked those arguments, and Claude Opus~5.5 wrote the initial draft. A subsequent Codex review revised the text, developed \cref{thm:nearby}, added its proof and ran the finite checks. The earlier reviews predate that theorem. These checks do not constitute peer review or formal verification. The author is responsible for the claims and for the decision to distribute this preprint.
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\clearpage
+\section*{Notation}
+The parameters in the different digit models are local to their sections. The links below lead to the definitions.
+
+\smallskip
+\noindent\begin{tabular}{@{}p{.225\linewidth}p{.55\linewidth}p{.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+$n$-CM & A coupling of $n$ copies has constant sum. & \hyperref[sec:intro]{Introduction}\\[4pt]
+$b,p,B_j$ & Base, success probability and digit in column $j$. & \hyperref[eq:X]{Equation~\ref*{eq:X}}\\[4pt]
+$X_{b,p}$ & Scaled series of independent Bernoulli digits. & \hyperref[eq:X]{Equation~\ref*{eq:X}}\\[4pt]
+$\varepsilon_{i,j},Y_i$ & Sign of a bit and the signed tail in row $i$. & \hyperref[sec:odd]{Section~\ref*{sec:odd}}\\[4pt]
+$\alpha_j$ & Fractional part of the expected prefix count. & \hyperref[sec:criterion]{Section~\ref*{sec:criterion}}\\[4pt]
+$x_i^{(j)},K_j$ & Target probability for row $i$ and realized column count. & \hyperref[sec:criterion]{Section~\ref*{sec:criterion}}\\[4pt]
+$D_j,Z_{i,j}$ & Rounding error and the share assigned to row $i$. & \hyperref[sec:criterion]{Section~\ref*{sec:criterion}}\\[4pt]
+$P_j,M_j$ & Integer prefix count and its mean. & \hyperref[sec:prefix]{Section~\ref*{sec:prefix}}\\[4pt]
+$a_j,B$ & Scalar weights and an upper bound on successive ratios. & \hyperref[thm:alphabet]{Theorem~\ref*{thm:alphabet}}\\[4pt]
+$v_l,p_l$ & Digit vector for label $l$ and probability of that label. & \hyperref[sec:alphabet]{Section~\ref*{sec:alphabet}}\\[4pt]
+$A_j,R,D$ & Matrix weights, radius bound and diameter bound. & \hyperref[thm:vector]{Theorem~\ref*{thm:vector}}\\[4pt]
+$Y,m,r,h$ & Simplex series, alphabet size, residue of $n$ and $h=m-r$. & \hyperref[sec:simplex]{Section~\ref*{sec:simplex}}\\[4pt]
+$a_i,c_i$ & Multiplicities of a label in two successive columns. & \hyperref[sec:simplex]{Section~\ref*{sec:simplex}}\\[4pt]
+$\mu,\nu$ & Two laws of equal mean compared on every Borel set. & \hyperref[thm:nearby]{Theorem~\ref*{thm:nearby}}\\[4pt]
+$t_k,s_k,s'_k$ & Probabilities of a one in an odd position and a zero in the next position, before and after the change. & \hyperref[sec:changes]{Section~\ref*{sec:changes}}\\[4pt]
+$U_k,Q,D_k$ & Two-bit value, paired base $b^2$ and integer deviation of the paired column sum. & \hyperref[eq:integer]{Equation~\ref*{eq:integer}}\\
+\bottomrule
+\end{tabular}
+
+\end{document}

@@ -1,0 +1,6 @@
+pair marginals 2457
+orders by concatenation 3339
+mean and density bounds 315
+isolated pair obstructions 3402
+rejected controls 21
+PASS
